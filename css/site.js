@@ -311,16 +311,28 @@
 
     var btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'icon-btn';
+    btn.className = 'icon-btn menu-toggle';
     btn.id = 'menuToggle';
     btn.setAttribute('aria-label', 'Open navigation menu');
     btn.setAttribute('aria-expanded', 'false');
     btn.setAttribute('aria-controls', 'sideNav');
-    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/></svg>';
-    tools.insertBefore(btn, tools.firstChild);
+    btn.innerHTML = '<span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>';
+
+    // Place the hamburger at the far left, paired with the brand (drawer opens
+    // from the left, so trigger and panel share a side). Fall back to the tools
+    // cluster if the header markup is unexpected.
+    var brand = document.querySelector('.brand');
+    if (brand && brand.parentNode) {
+      var left = document.createElement('div');
+      left.className = 'nav-left';
+      brand.parentNode.insertBefore(left, brand);
+      left.appendChild(btn);
+      left.appendChild(brand);
+    } else {
+      tools.insertBefore(btn, tools.firstChild);
+    }
 
     var esc = function (s) { return (s || '').replace(/"/g, '&quot;'); };
-    var brand = document.querySelector('.brand');
     var linksHTML = '';
     Array.prototype.forEach.call(srcNav.querySelectorAll('a'), function (a) {
       var cur = a.getAttribute('aria-current') === 'page' ? ' aria-current="page"' : '';

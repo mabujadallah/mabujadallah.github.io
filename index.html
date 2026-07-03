@@ -484,22 +484,45 @@ body{
 
   /* ---- off-canvas navigation drawer (hamburger sidebar) ----
      Mirrored from css/site.css (the homepage ships inline styles). Keep in sync. */
+  .nav-left{display:flex;align-items:center;gap:14px}
+  .menu-toggle .burger{position:relative;display:block;width:18px;height:12px}
+  .menu-toggle .burger i{position:absolute;left:0;right:0;height:2px;border-radius:2px;background:currentColor;transition:transform .34s cubic-bezier(.2,.85,.25,1),opacity .2s}
+  .menu-toggle .burger i:nth-child(1){top:0}
+  .menu-toggle .burger i:nth-child(2){top:5px}
+  .menu-toggle .burger i:nth-child(3){top:10px}
+  #menuToggle[aria-expanded="true"] .burger i:nth-child(1){transform:translateY(5px) rotate(45deg)}
+  #menuToggle[aria-expanded="true"] .burger i:nth-child(2){opacity:0;transform:scaleX(.2)}
+  #menuToggle[aria-expanded="true"] .burger i:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
   .side-drawer{position:fixed;inset:0;z-index:1100}
   .side-drawer[hidden]{display:none}
-  .side-backdrop{position:absolute;inset:0;background:rgba(13,16,23,.5);backdrop-filter:blur(2px);opacity:0;transition:opacity .22s}
+  .side-backdrop{position:absolute;inset:0;background:rgba(13,16,23,.5);backdrop-filter:blur(3px);opacity:0;transition:opacity .28s}
   .side-drawer.show .side-backdrop{opacity:1}
-  .side-panel{position:absolute;top:0;bottom:0;left:0;width:min(300px,82vw);display:flex;flex-direction:column;background:var(--paper-raised);border-right:1px solid var(--line-strong);box-shadow:0 30px 80px -24px rgba(13,16,23,.55);transform:translateX(-100%);transition:transform .24s cubic-bezier(.22,.61,.36,1);overflow-y:auto}
+  .side-panel{position:absolute;top:0;bottom:0;left:0;width:min(310px,84vw);display:flex;flex-direction:column;background:var(--paper-raised);border-right:1px solid var(--line-strong);box-shadow:0 30px 80px -24px rgba(13,16,23,.55);transform:translateX(-100%);transition:transform .34s cubic-bezier(.22,.68,.28,1);overflow-y:auto}
   .side-drawer.show .side-panel{transform:none}
   .side-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
   .side-brand{display:flex;align-items:center;gap:11px;font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:-.01em;color:var(--ink)}
-  .side-links{display:flex;flex-direction:column;padding:12px;gap:2px}
-  .side-links a{font-family:var(--mono);font-size:14px;color:var(--ink-soft);padding:12px 14px;border-radius:9px;transition:background .18s,color .18s}
+  .side-links{display:flex;flex-direction:column;padding:14px 12px;gap:2px}
+  .side-links a{font-family:var(--mono);font-size:14px;color:var(--ink-soft);padding:12px 14px;border-radius:9px;opacity:0;transform:translateX(-18px);transition:opacity .45s ease,transform .45s cubic-bezier(.22,.68,.28,1),background .18s,color .18s}
   .side-links a:hover,.side-links a[aria-current="page"]{background:var(--accent-soft);color:var(--accent-deep)}
-  .side-foot{margin-top:auto;padding:16px 18px;border-top:1px solid var(--line)}
+  .side-drawer.show .side-links a{opacity:1;transform:none}
+  .side-drawer.show .side-links a:nth-child(1){transition-delay:.06s}
+  .side-drawer.show .side-links a:nth-child(2){transition-delay:.11s}
+  .side-drawer.show .side-links a:nth-child(3){transition-delay:.16s}
+  .side-drawer.show .side-links a:nth-child(4){transition-delay:.21s}
+  .side-drawer.show .side-links a:nth-child(5){transition-delay:.26s}
+  .side-drawer.show .side-links a:nth-child(6){transition-delay:.31s}
+  .side-drawer.show .side-links a:nth-child(7){transition-delay:.36s}
+  .side-foot{margin-top:auto;padding:16px 18px;border-top:1px solid var(--line);opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .4s ease;transition-delay:.30s}
+  .side-drawer.show .side-foot{opacity:1;transform:none}
   .side-foot .nav-cta{display:flex;justify-content:center;width:100%}
   [dir="rtl"] .side-panel{left:auto;right:0;border-right:0;border-left:1px solid var(--line-strong);transform:translateX(100%)}
   [dir="rtl"] .side-drawer.show .side-panel{transform:none}
-  @media(prefers-reduced-motion:reduce){.side-panel,.side-backdrop{transition:none}}
+  [dir="rtl"] .side-links a{transform:translateX(18px)}
+  [dir="rtl"] .side-drawer.show .side-links a{transform:none}
+  @media(prefers-reduced-motion:reduce){
+    .side-panel,.side-backdrop,.side-links a,.side-foot,.menu-toggle .burger i{transition:none}
+    .side-links a,.side-foot{opacity:1;transform:none}
+  }
 </style>
 <script>
   document.documentElement.classList.add('js');
