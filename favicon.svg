@@ -1,6 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <rect width="128" height="128" rx="20" fill="#0c0c0f"/>
-  <rect x="4" y="4" width="120" height="120" rx="16" fill="none" stroke="#6366f1" stroke-width="3" opacity="0.4"/>
-  <text x="64" y="82" font-family="Georgia,serif" font-size="62" font-weight="700" fill="#f0f2f5" text-anchor="middle" letter-spacing="-2">MA</text>
-  <circle cx="107" cy="24" r="6" fill="#6366f1"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="MJ — Mahmoud Jadallah">
+  <rect width="120" height="120" rx="28" fill="#0969DA"/>
+  <g transform="translate(10.5,7.35) scale(0.9)" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16,86 V36 L44,62 72,36 V86"/>
+    <path d="M94,34 V72 C94,82 86,86 77,83"/>
+  </g>
+  <g transform="translate(10.5,7.35) scale(0.9)" fill="#FFFFFF">
+    <circle cx="16" cy="36" r="7.5"/><circle cx="44" cy="62" r="9.5"/><circle cx="72" cy="36" r="7.5"/><circle cx="94" cy="34" r="7.5"/>
+  </g>
 </svg>
