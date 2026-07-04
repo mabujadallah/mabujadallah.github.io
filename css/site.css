@@ -89,6 +89,12 @@ html[data-theme="dark"] .tag.draft{background:#222a37}
 
 /* cards grid (articles / videos) */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.lead-sec{border-top:1px solid var(--line);margin-top:46px;padding-top:46px}
+.lead-sec .lead-head{margin-bottom:26px}
+.lead-sec .lead-head h2{font-family:var(--display);font-weight:600;font-size:clamp(1.6rem,3.6vw,2.15rem);letter-spacing:-.025em;line-height:1.08;margin:.55rem 0 0}
+.lead-sec .lead-head p{color:var(--ink-soft);max-width:66ch;margin:.9rem 0 0}
+.lead-sec .lead-head p b{color:var(--ink);font-weight:600}
+.lead-sec .lead-head .role{font-family:var(--mono);font-size:12.5px;color:var(--ink-faint);margin-top:12px}
 .card{background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s,box-shadow .2s}
 .card:hover{border-color:var(--line-strong);transform:translateY(-3px);box-shadow:0 18px 40px -28px rgba(21,24,31,.35)}
 .card .thumb{aspect-ratio:16/9;width:100%;object-fit:cover;background:var(--line);display:block}
