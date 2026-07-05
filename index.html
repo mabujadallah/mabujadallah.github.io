@@ -266,6 +266,13 @@ body{
 
   /* ---------- publications ---------- */
   .pubs{display:flex;flex-direction:column;gap:16px}
+  /* stat band — headline dataset numbers, big and scannable (breaks the card rhythm) */
+  .statband{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin:0 0 22px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+  .statband .stat{background:var(--paper-raised);padding:22px 22px;display:flex;flex-direction:column;gap:7px}
+  .statband .num{font-family:var(--display);font-weight:600;font-size:clamp(1.55rem,3.4vw,2.15rem);letter-spacing:-.03em;line-height:1;color:var(--ink)}
+  .statband .stat.agent .num{color:var(--accent)}
+  .statband .lab{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-faint)}
+  @media(max-width:640px){.statband{grid-template-columns:1fr 1fr}}
   .pub{
     background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--r);
     padding:22px 24px;display:grid;grid-template-columns:128px 1fr;gap:22px;
@@ -731,6 +738,13 @@ body{
       <p data-i18n="data.intro">Public data behind the research — how AI coding agents and humans contribute, at the scale of millions of pull requests.</p>
     </div>
 
+    <div class="statband reveal" aria-label="Dataset at a glance">
+      <div class="stat"><span class="num">1.96M</span><span class="lab">pull requests</span></div>
+      <div class="stat agent"><span class="num">773K</span><span class="lab">agent-authored</span></div>
+      <div class="stat"><span class="num">6.7M</span><span class="lab">commits</span></div>
+      <div class="stat"><span class="num">55M</span><span class="lab">file-level diffs</span></div>
+    </div>
+
     <div class="pubs">
       <article class="pub reveal">
         <div class="pub-state">
@@ -742,7 +756,6 @@ body{
         </div>
         <div>
           <h3>GitHub Agentic PR Dataset</h3>
-          <p class="authors">1,959,649 pull requests · 773,513 agent-authored · 6.7M commits · 55M file-level diffs</p>
           <div class="finding">Pull requests from <b>Claude Code, Cursor, GitHub Copilot, and Devin</b> alongside human developers — with commits, file changes, raw patch diffs, and bug-fix labels. Open for agentic-AI, code-generation, and mining-software-repositories research.</div>
           <div class="meta">
             <span>Parquet · ~87 GB</span>
@@ -768,16 +781,17 @@ body{
     <div class="pubs">
       <article class="pub reveal">
         <div class="pub-state">
-          <span class="tag merged">Shipped</span>
-          <span class="tag venue">Hugging Face · CC-BY-4.0</span>
+          <span class="tag open">Active</span>
+          <span class="tag venue">Android · Java · Kotlin</span>
         </div>
         <div>
-          <h3>GitHub Agentic PR Dataset</h3>
-          <p class="authors">1.96M pull requests · Python · Parquet · open data</p>
-          <div class="finding">A large-scale dataset of agent- and human-authored PRs — now used for agentic-AI and mining-software-repositories research.</div>
+          <h3>Android + AI-agent demos</h3>
+          <p class="authors">Android Studio · on-device AI · AI coding agents</p>
+          <div class="finding">Hands-on builds that wire AI coding agents and on-device AI into real app workflows — published as walkthroughs for students and developers.</div>
           <div class="meta">
-            <span>Data product</span>
-            <a href="datasets.html">Details →</a>
+            <span>Apps · tutorials</span>
+            <a href="https://www.youtube.com/@mabujadallah" target="_blank" rel="noopener">YouTube →</a>
+            <a href="projects.html">All projects →</a>
           </div>
         </div>
       </article>
