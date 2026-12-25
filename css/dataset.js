@@ -15,4 +15,9 @@ document.querySelectorAll('.dq').forEach(function (box) {
       if (d) { e.preventDefault(); pick((i + d + tabs.length) % tabs.length, true); }
     });
   });
+  function fromHash() {
+    var id = location.hash.slice(1), i = tabs.findIndex(function (t) { return t.getAttribute('aria-controls') === id; });
+    if (id && i > -1) { pick(i); box.scrollIntoView(); }
+  }
+  addEventListener('hashchange', fromHash); fromHash();
 });
