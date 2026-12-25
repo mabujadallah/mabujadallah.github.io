@@ -129,20 +129,24 @@
     </section>
     <section id="data">
       <h2>dataset</h2>
-      <p class="in">Who opened 1.96 million pull requests: human developers, or one of four AI coding agents.</p>
-      <figure class="dsv reveal" aria-label="1,959,649 pull requests: 1,186,136 by humans and 773,513 by four AI coding agents">
-        <div class="dsv-top"><div><b>1,186,136</b><span>opened by human developers</span></div><div><b>773,513</b><span>opened by AI agents</span></div></div>
-        <div class="dsv-bar" aria-hidden="true"><i style="flex:1186136;background:var(--h)"></i><i style="flex:773513;background:var(--ink)"></i></div>
-        <svg class="dsv-zoom" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M60.53 0H100V10H0Z"/></svg>
-        <div class="dsv-bar agents" aria-hidden="true"><i style="flex:419965;background:var(--c1)" title="Claude Code: 419,965"></i><i style="flex:200166;background:var(--c2)" title="Cursor: 200,166"></i><i style="flex:117863;background:var(--c3)" title="GitHub Copilot: 117,863"></i><i style="flex:35519;background:var(--c4)" title="Devin: 35,519"></i></div>
-        <ul class="dsv-list">
-          <li style="--k:var(--c1)"><b>419,965</b><span>Claude Code, 54.3%</span></li>
-          <li style="--k:var(--c2)"><b>200,166</b><span>Cursor, 25.9%</span></li>
-          <li style="--k:var(--c3)"><b>117,863</b><span>GitHub Copilot, 15.2%</span></li>
-          <li style="--k:var(--c4)"><b>35,519</b><span>Devin, 4.6%</span></li>
-        </ul>
-      </figure>
-      <p class="dsv-note">Linked to <b>6.7M commits</b> and <b>55M file-level changes</b>. <b>422,618</b> are labelled as bug fixes.</p>
+      <p class="in">1.96 million pull requests, each labelled with who opened it: a person, or one of four AI coding agents. Ask it something.</p>
+      <div class="dq">
+        <div class="dq-list" role="tablist" aria-orientation="vertical" aria-label="Questions"><button type="button" role="tab" id="q0" aria-controls="r0" aria-selected="true">Who opened them?</button><button type="button" role="tab" id="q1" aria-controls="r1" aria-selected="false" tabindex=-1>How many are bug fixes?</button><button type="button" role="tab" id="q2" aria-controls="r2" aria-selected="false" tabindex=-1>Are they still open?</button><button type="button" role="tab" id="q3" aria-controls="r3" aria-selected="false" tabindex=-1>How deep does it go?</button></div>
+        <div class="dq-body">
+          <div role="tabpanel" id="r0" aria-labelledby="q0" class=on><pre class="dq-sql"><b>SELECT</b> agent, count(*) <b>AS</b> prs
+<b>FROM</b> all_pull_requests
+<b>GROUP BY</b> agent <b>ORDER BY</b> prs <b>DESC</b>;</pre><div class="dq-res"><div class="dq-r dim"><em>Human developers</em><u style="--w:100.00%"></u><b>1,186,136</b><small>60.5%</small></div><div class="dq-r"><em>Claude Code</em><u style="--w:35.41%"></u><b>419,965</b><small>21.4%</small></div><div class="dq-r"><em>Cursor</em><u style="--w:16.88%"></u><b>200,166</b><small>10.2%</small></div><div class="dq-r"><em>GitHub Copilot</em><u style="--w:9.94%"></u><b>117,863</b><small>6.0%</small></div><div class="dq-r"><em>Devin</em><u style="--w:2.99%"></u><b>35,519</b><small>1.8%</small></div></div><p class="dq-foot" style="margin-bottom:0">AI agents opened 773,513 of 1,959,649 pull requests, or 39.5%.</p></div>
+          <div role="tabpanel" id="r1" aria-labelledby="q1"><pre class="dq-sql"><b>SELECT</b> type, count(*) <b>AS</b> prs
+<b>FROM</b> fix_classified_prs
+<b>GROUP BY</b> type <b>ORDER BY</b> prs <b>DESC</b>;</pre><div class="dq-res"><div class="dq-r dim"><em>Other changes</em><u style="--w:100.00%"></u><b>1,537,031</b><small>78.4%</small></div><div class="dq-r"><em>Bug fixes</em><u style="--w:27.50%"></u><b>422,618</b><small>21.6%</small></div></div><p class="dq-foot" style="margin-bottom:0">422,618 pull requests are labelled as bug fixes.</p></div>
+          <div role="tabpanel" id="r2" aria-labelledby="q2"><pre class="dq-sql"><b>SELECT</b> state, count(*) <b>AS</b> prs
+<b>FROM</b> all_pull_requests
+<b>GROUP BY</b> state <b>ORDER BY</b> prs <b>DESC</b>;</pre><div class="dq-res"><div class="dq-r"><em>Closed</em><u style="--w:100.00%"></u><b>1,859,962</b><small>94.9%</small></div><div class="dq-r"><em>Open</em><u style="--w:5.36%"></u><b>99,687</b><small>5.1%</small></div></div><p class="dq-foot" style="margin-bottom:0">Closed includes merged pull requests and rejected ones.</p></div>
+          <div role="tabpanel" id="r3" aria-labelledby="q3"><pre class="dq-sql"><b>SELECT</b> <i>'pull requests'</i>, count(*) <b>FROM</b> all_pull_requests <b>UNION ALL</b>
+<b>SELECT</b> <i>'commits'</i>, count(*) <b>FROM</b> pr_commits <b>UNION ALL</b>
+<b>SELECT</b> <i>'file changes'</i>, count(*) <b>FROM</b> pr_commit_details;</pre><div class="dq-res"><div class="dq-r"><em>Pull requests</em><u style="--w:3.56%"></u><b>1,959,649</b><small></small></div><div class="dq-r"><em>Commits</em><u style="--w:12.24%"></u><b>6,737,000</b><small></small></div><div class="dq-r"><em>File changes</em><u style="--w:100.00%"></u><b>55,040,478</b><small></small></div></div><p class="dq-foot" style="margin-bottom:0">Every file change carries its raw patch.</p></div>
+        </div>
+      </div>
       <div class="dsv-actions"><a class="go" href="datasets.html">Explore the dataset</a><a class="lk" href="https://huggingface.co/datasets/mabujadallah/GitHub-Agentic-PR-Dataset" target="_blank" rel="noopener">Hugging Face</a></div>
     </section>
     <section id="work">
@@ -199,6 +203,7 @@
     <span>ÉTS Montréal · Gaza, Palestine</span>
   </div>
 </footer>
+<script src="css/dataset.js" defer></script>
 <script src="css/site.js" defer></script>
 <script>
 (function(){

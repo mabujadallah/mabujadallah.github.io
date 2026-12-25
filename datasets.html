@@ -165,73 +165,68 @@
       <p>Who opened <b>1,959,649 GitHub pull requests</b>, human or AI coding agent, with the commits and file-level diffs behind them. Open data for research on agentic AI, program repair, code review and mining software repositories.</p>
       <div class="dsv-actions">
         <a class="go" href="https://huggingface.co/datasets/mabujadallah/GitHub-Agentic-PR-Dataset" target="_blank" rel="noopener">Get it on Hugging Face</a>
-        <a class="alt" href="#load">Load it in Python</a>
+        <a class="alt" href="#load">Copy the loading code</a>
         <a class="alt" href="#cite">Cite</a>
         <span>CC-BY-4.0, Parquet, 87 GB</span>
       </div>
     </div>
 
-    <section aria-label="Who opened the pull requests" style="padding-top:26px">
-      <figure class="dsv reveal" aria-label="1,959,649 pull requests: 1,186,136 by humans and 773,513 by four AI coding agents">
-        <div class="dsv-top"><div><b>1,186,136</b><span>opened by human developers</span></div><div><b>773,513</b><span>opened by AI agents</span></div></div>
-        <div class="dsv-bar" aria-hidden="true"><i style="flex:1186136;background:var(--h)"></i><i style="flex:773513;background:var(--ink)"></i></div>
-        <svg class="dsv-zoom" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M60.53 0H100V10H0Z"/></svg>
-        <div class="dsv-bar agents" aria-hidden="true"><i style="flex:419965;background:var(--c1)" title="Claude Code: 419,965"></i><i style="flex:200166;background:var(--c2)" title="Cursor: 200,166"></i><i style="flex:117863;background:var(--c3)" title="GitHub Copilot: 117,863"></i><i style="flex:35519;background:var(--c4)" title="Devin: 35,519"></i></div>
-        <ul class="dsv-list">
-          <li style="--k:var(--c1)"><b>419,965</b><span>Claude Code, 54.3%</span></li>
-          <li style="--k:var(--c2)"><b>200,166</b><span>Cursor, 25.9%</span></li>
-          <li style="--k:var(--c3)"><b>117,863</b><span>GitHub Copilot, 15.2%</span></li>
-          <li style="--k:var(--c4)"><b>35,519</b><span>Devin, 4.6%</span></li>
-        </ul>
-      </figure>
-      <p class="dsv-note reveal"><b>422,618</b> of the pull requests are labelled as bug fixes. The dataset extends <a href="https://huggingface.co/datasets/hao-li/AIDev" target="_blank" rel="noopener" style="color:var(--accent-deep)">AIDev</a> (Li et&nbsp;al., 2025).</p>
-    </section>
-
-    <section aria-label="Tables" style="padding-top:0">
-      <h2 class="ds-h2 reveal">From pull request to patch</h2>
-      <p class="ds-lead reveal">Three levels of tables, each joined to the one above. Take only the level you need: nearly all of the 87 GB is <code>pr_commit_details</code>.</p>
-      <div class="dsm reveal">
-        <div class="dsm-level">
-          <div><h3>Pull requests</h3><p>Key: <code>id</code></p></div>
-          <table><tr><td><code>all_pull_requests</code></td><td>Every PR, human and agent</td><td>1,959,649</td></tr><tr><td><code>human_pull_requests</code></td><td>Human-authored only</td><td>1,186,136</td></tr><tr><td><code>agent_pull_requests</code></td><td>Focused subset of agent PRs</td><td>275,377</td></tr><tr><td><code>fix_classified_prs</code></td><td>Every PR, labelled fix or other</td><td>1,959,649</td></tr><tr><td><code>fix_prs_only</code></td><td>Bug fixes only</td><td>422,618</td></tr></table>
-        </div>
-        <div class="dsm-level">
-          <div><h3>Commits</h3><p>Joins on <code>pr_id</code></p></div>
-          <table><tr><td><code>pr_commits</code></td><td>Commit metadata</td><td>6,737,000</td></tr><tr><td><code>fix_pr_commits</code></td><td>Commits in bug-fix PRs</td><td>1,156,238</td></tr></table>
-        </div>
-        <div class="dsm-level">
-          <div><h3>File changes</h3><p>Joins on <code>sha</code></p></div>
-          <table><tr><td><code>pr_commit_details</code></td><td>Per-file changes with raw patches</td><td>55,040,478</td></tr><tr><td><code>fix_pr_commit_details</code></td><td>Same, for bug-fix PRs</td><td>7,451,150</td></tr></table>
+    <section aria-label="Query the dataset" style="padding-top:26px">
+      <div class="dq">
+        <div class="dq-list" role="tablist" aria-orientation="vertical" aria-label="Questions"><button type="button" role="tab" id="q0" aria-controls="r0" aria-selected="true">Who opened them?</button><button type="button" role="tab" id="q1" aria-controls="r1" aria-selected="false" tabindex=-1>How many are bug fixes?</button><button type="button" role="tab" id="q2" aria-controls="r2" aria-selected="false" tabindex=-1>Are they still open?</button><button type="button" role="tab" id="q3" aria-controls="r3" aria-selected="false" tabindex=-1>How deep does it go?</button></div>
+        <div class="dq-body">
+          <div role="tabpanel" id="r0" aria-labelledby="q0" class=on><pre class="dq-sql"><b>SELECT</b> agent, count(*) <b>AS</b> prs
+<b>FROM</b> all_pull_requests
+<b>GROUP BY</b> agent <b>ORDER BY</b> prs <b>DESC</b>;</pre><div class="dq-res"><div class="dq-r dim"><em>Human developers</em><u style="--w:100.00%"></u><b>1,186,136</b><small>60.5%</small></div><div class="dq-r"><em>Claude Code</em><u style="--w:35.41%"></u><b>419,965</b><small>21.4%</small></div><div class="dq-r"><em>Cursor</em><u style="--w:16.88%"></u><b>200,166</b><small>10.2%</small></div><div class="dq-r"><em>GitHub Copilot</em><u style="--w:9.94%"></u><b>117,863</b><small>6.0%</small></div><div class="dq-r"><em>Devin</em><u style="--w:2.99%"></u><b>35,519</b><small>1.8%</small></div></div><p class="dq-foot" style="margin-bottom:0">AI agents opened 773,513 of 1,959,649 pull requests, or 39.5%.</p></div>
+          <div role="tabpanel" id="r1" aria-labelledby="q1"><pre class="dq-sql"><b>SELECT</b> type, count(*) <b>AS</b> prs
+<b>FROM</b> fix_classified_prs
+<b>GROUP BY</b> type <b>ORDER BY</b> prs <b>DESC</b>;</pre><div class="dq-res"><div class="dq-r dim"><em>Other changes</em><u style="--w:100.00%"></u><b>1,537,031</b><small>78.4%</small></div><div class="dq-r"><em>Bug fixes</em><u style="--w:27.50%"></u><b>422,618</b><small>21.6%</small></div></div><p class="dq-foot" style="margin-bottom:0">422,618 pull requests are labelled as bug fixes.</p></div>
+          <div role="tabpanel" id="r2" aria-labelledby="q2"><pre class="dq-sql"><b>SELECT</b> state, count(*) <b>AS</b> prs
+<b>FROM</b> all_pull_requests
+<b>GROUP BY</b> state <b>ORDER BY</b> prs <b>DESC</b>;</pre><div class="dq-res"><div class="dq-r"><em>Closed</em><u style="--w:100.00%"></u><b>1,859,962</b><small>94.9%</small></div><div class="dq-r"><em>Open</em><u style="--w:5.36%"></u><b>99,687</b><small>5.1%</small></div></div><p class="dq-foot" style="margin-bottom:0">Closed includes merged pull requests and rejected ones.</p></div>
+          <div role="tabpanel" id="r3" aria-labelledby="q3"><pre class="dq-sql"><b>SELECT</b> <i>'pull requests'</i>, count(*) <b>FROM</b> all_pull_requests <b>UNION ALL</b>
+<b>SELECT</b> <i>'commits'</i>, count(*) <b>FROM</b> pr_commits <b>UNION ALL</b>
+<b>SELECT</b> <i>'file changes'</i>, count(*) <b>FROM</b> pr_commit_details;</pre><div class="dq-res"><div class="dq-r"><em>Pull requests</em><u style="--w:3.56%"></u><b>1,959,649</b><small></small></div><div class="dq-r"><em>Commits</em><u style="--w:12.24%"></u><b>6,737,000</b><small></small></div><div class="dq-r"><em>File changes</em><u style="--w:100.00%"></u><b>55,040,478</b><small></small></div></div><p class="dq-foot" style="margin-bottom:0">Every file change carries its raw patch.</p></div>
         </div>
       </div>
-      <p class="dsv-note reveal">Review-comment and test-quality tables are listed on <a href="https://huggingface.co/datasets/mabujadallah/GitHub-Agentic-PR-Dataset" target="_blank" rel="noopener" style="color:var(--accent-deep)">Hugging Face</a>.</p>
     </section>
 
-    <section id="load" aria-label="How to load" style="padding-top:0">
-      <h2 class="ds-h2 reveal">Load it</h2>
-      <div class="dsl-tabs" role="tablist" aria-label="Library">
-        <button type="button" role="tab" id="t0" aria-controls="p0" aria-selected="true">Datasets</button>
-        <button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">pandas</button>
-        <button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">DuckDB</button>
+    <section id="load" aria-label="Tables">
+      <h2 class="ds-h2">Pick a table, copy the code</h2>
+      <p class="ds-lead" style="margin-bottom:20px">Nine Parquet tables on three levels. Each level joins to the one above it.</p>
+      <div class="dq tb">
+        <div class="dq-list" role="tablist" aria-orientation="vertical" aria-label="Tables"><span>pull requests/</span><button type="button" role="tab" id="t0" aria-controls="p0" aria-selected="true">all_pull_requests</button><button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex=-1>human_pull_requests</button><button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex=-1>agent_pull_requests</button><button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex=-1>fix_classified_prs</button><button type="button" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex=-1>fix_prs_only</button><span>commits/</span><button type="button" role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex=-1>pr_commits</button><button type="button" role="tab" id="t6" aria-controls="p6" aria-selected="false" tabindex=-1>fix_pr_commits</button><span>file changes/</span><button type="button" role="tab" id="t7" aria-controls="p7" aria-selected="false" tabindex=-1>pr_commit_details</button><button type="button" role="tab" id="t8" aria-controls="p8" aria-selected="false" tabindex=-1>fix_pr_commit_details</button></div>
+        <div class="dq-body">
+          <div role="tabpanel" id="p0" aria-labelledby="t0" class=on><div class="tb-h"><h3>all_pull_requests</h3><p>Every pull request, human and agent.</p><dl><div><dt>Rows</dt><dd>1,959,649</dd></div><div><dt>Key</dt><dd>id</dd></div></dl></div><div class="tb-c"><h4>Hugging Face Datasets</h4><pre class="code"><span class="k">from</span> datasets <span class="k">import</span> load_dataset
+ds = load_dataset(<span class="s">"mabujadallah/GitHub-Agentic-PR-Dataset"</span>, <span class="s">"all_pull_requests"</span>, split=<span class="s">"train"</span>)</pre><h4>pandas</h4><pre class="code"><span class="k">import</span> pandas <span class="k">as</span> pd
+df = pd.read_parquet(<span class="s">"hf://datasets/mabujadallah/GitHub-Agentic-PR-Dataset/all_pull_requests.parquet"</span>)</pre></div></div>
+          <div role="tabpanel" id="p1" aria-labelledby="t1"><div class="tb-h"><h3>human_pull_requests</h3><p>Pull requests opened by human developers.</p><dl><div><dt>Rows</dt><dd>1,186,136</dd></div><div><dt>Key</dt><dd>id</dd></div></dl></div><div class="tb-c"><h4>Hugging Face Datasets</h4><pre class="code"><span class="k">from</span> datasets <span class="k">import</span> load_dataset
+ds = load_dataset(<span class="s">"mabujadallah/GitHub-Agentic-PR-Dataset"</span>, <span class="s">"human_pull_requests"</span>, split=<span class="s">"train"</span>)</pre><h4>pandas</h4><pre class="code"><span class="k">import</span> pandas <span class="k">as</span> pd
+df = pd.read_parquet(<span class="s">"hf://datasets/mabujadallah/GitHub-Agentic-PR-Dataset/human_pull_requests.parquet"</span>)</pre></div></div>
+          <div role="tabpanel" id="p2" aria-labelledby="t2"><div class="tb-h"><h3>agent_pull_requests</h3><p>A focused subset of agent-opened pull requests.</p><dl><div><dt>Rows</dt><dd>275,377</dd></div><div><dt>Key</dt><dd>id</dd></div></dl></div><div class="tb-c"><h4>Hugging Face Datasets</h4><pre class="code"><span class="k">from</span> datasets <span class="k">import</span> load_dataset
+ds = load_dataset(<span class="s">"mabujadallah/GitHub-Agentic-PR-Dataset"</span>, <span class="s">"agent_pull_requests"</span>, split=<span class="s">"train"</span>)</pre><h4>pandas</h4><pre class="code"><span class="k">import</span> pandas <span class="k">as</span> pd
+df = pd.read_parquet(<span class="s">"hf://datasets/mabujadallah/GitHub-Agentic-PR-Dataset/agent_pull_requests.parquet"</span>)</pre></div></div>
+          <div role="tabpanel" id="p3" aria-labelledby="t3"><div class="tb-h"><h3>fix_classified_prs</h3><p>Every pull request, labelled fix or other.</p><dl><div><dt>Rows</dt><dd>1,959,649</dd></div><div><dt>Key</dt><dd>id</dd></div></dl></div><div class="tb-c"><h4>Hugging Face Datasets</h4><pre class="code"><span class="k">from</span> datasets <span class="k">import</span> load_dataset
+ds = load_dataset(<span class="s">"mabujadallah/GitHub-Agentic-PR-Dataset"</span>, <span class="s">"fix_classified_prs"</span>, split=<span class="s">"train"</span>)</pre><h4>pandas</h4><pre class="code"><span class="k">import</span> pandas <span class="k">as</span> pd
+df = pd.read_parquet(<span class="s">"hf://datasets/mabujadallah/GitHub-Agentic-PR-Dataset/fix_classified_prs.parquet"</span>)</pre></div></div>
+          <div role="tabpanel" id="p4" aria-labelledby="t4"><div class="tb-h"><h3>fix_prs_only</h3><p>Only the pull requests labelled as bug fixes.</p><dl><div><dt>Rows</dt><dd>422,618</dd></div><div><dt>Key</dt><dd>id</dd></div></dl></div><div class="tb-c"><h4>Hugging Face Datasets</h4><pre class="code"><span class="k">from</span> datasets <span class="k">import</span> load_dataset
+ds = load_dataset(<span class="s">"mabujadallah/GitHub-Agentic-PR-Dataset"</span>, <span class="s">"fix_prs_only"</span>, split=<span class="s">"train"</span>)</pre><h4>pandas</h4><pre class="code"><span class="k">import</span> pandas <span class="k">as</span> pd
+df = pd.read_parquet(<span class="s">"hf://datasets/mabujadallah/GitHub-Agentic-PR-Dataset/fix_prs_only.parquet"</span>)</pre></div></div>
+          <div role="tabpanel" id="p5" aria-labelledby="t5"><div class="tb-h"><h3>pr_commits</h3><p>Metadata for the commits in each pull request.</p><dl><div><dt>Rows</dt><dd>6,737,000</dd></div><div><dt>Joins to pull requests on</dt><dd>pr_id</dd></div></dl></div><div class="tb-c"><h4>Hugging Face Datasets</h4><pre class="code"><span class="k">from</span> datasets <span class="k">import</span> load_dataset
+ds = load_dataset(<span class="s">"mabujadallah/GitHub-Agentic-PR-Dataset"</span>, <span class="s">"pr_commits"</span>, split=<span class="s">"train"</span>)</pre><h4>pandas</h4><pre class="code"><span class="k">import</span> pandas <span class="k">as</span> pd
+df = pd.read_parquet(<span class="s">"hf://datasets/mabujadallah/GitHub-Agentic-PR-Dataset/pr_commits.parquet"</span>)</pre></div></div>
+          <div role="tabpanel" id="p6" aria-labelledby="t6"><div class="tb-h"><h3>fix_pr_commits</h3><p>Commits that belong to bug-fix pull requests.</p><dl><div><dt>Rows</dt><dd>1,156,238</dd></div><div><dt>Joins to pull requests on</dt><dd>pr_id</dd></div></dl></div><div class="tb-c"><h4>Hugging Face Datasets</h4><pre class="code"><span class="k">from</span> datasets <span class="k">import</span> load_dataset
+ds = load_dataset(<span class="s">"mabujadallah/GitHub-Agentic-PR-Dataset"</span>, <span class="s">"fix_pr_commits"</span>, split=<span class="s">"train"</span>)</pre><h4>pandas</h4><pre class="code"><span class="k">import</span> pandas <span class="k">as</span> pd
+df = pd.read_parquet(<span class="s">"hf://datasets/mabujadallah/GitHub-Agentic-PR-Dataset/fix_pr_commits.parquet"</span>)</pre></div></div>
+          <div role="tabpanel" id="p7" aria-labelledby="t7"><div class="tb-h"><h3>pr_commit_details</h3><p>Per-file changes with raw patches. About 82 GB of the 87 GB total.</p><dl><div><dt>Rows</dt><dd>55,040,478</dd></div><div><dt>Joins to commits on</dt><dd>sha</dd></div></dl></div><div class="tb-c"><h4>Hugging Face Datasets</h4><pre class="code"><span class="k">from</span> datasets <span class="k">import</span> load_dataset
+ds = load_dataset(<span class="s">"mabujadallah/GitHub-Agentic-PR-Dataset"</span>, <span class="s">"pr_commit_details"</span>, split=<span class="s">"train"</span>)</pre><h4>pandas</h4><pre class="code"><span class="k">import</span> pandas <span class="k">as</span> pd
+df = pd.read_parquet(<span class="s">"hf://datasets/mabujadallah/GitHub-Agentic-PR-Dataset/pr_commit_details.parquet"</span>)</pre></div></div>
+          <div role="tabpanel" id="p8" aria-labelledby="t8"><div class="tb-h"><h3>fix_pr_commit_details</h3><p>Per-file changes for bug-fix pull requests.</p><dl><div><dt>Rows</dt><dd>7,451,150</dd></div><div><dt>Joins to commits on</dt><dd>sha</dd></div></dl></div><div class="tb-c"><h4>Hugging Face Datasets</h4><pre class="code"><span class="k">from</span> datasets <span class="k">import</span> load_dataset
+ds = load_dataset(<span class="s">"mabujadallah/GitHub-Agentic-PR-Dataset"</span>, <span class="s">"fix_pr_commit_details"</span>, split=<span class="s">"train"</span>)</pre><h4>pandas</h4><pre class="code"><span class="k">import</span> pandas <span class="k">as</span> pd
+df = pd.read_parquet(<span class="s">"hf://datasets/mabujadallah/GitHub-Agentic-PR-Dataset/fix_pr_commit_details.parquet"</span>)</pre></div></div>
+        </div>
       </div>
-      <div role="tabpanel" id="p0" aria-labelledby="t0"><pre class="code"><span class="k">from</span> datasets <span class="k">import</span> load_dataset
-
-prs = load_dataset(<span class="s">"mabujadallah/GitHub-Agentic-PR-Dataset"</span>, split=<span class="s">"train"</span>)
-agent_prs = load_dataset(
-    <span class="s">"mabujadallah/GitHub-Agentic-PR-Dataset"</span>,
-    <span class="s">"agent_pull_requests"</span>, split=<span class="s">"train"</span>,
-)</pre></div>
-      <div role="tabpanel" id="p1" aria-labelledby="t1" hidden><pre class="code"><span class="k">import</span> pandas <span class="k">as</span> pd
-base = <span class="s">"hf://datasets/mabujadallah/GitHub-Agentic-PR-Dataset/"</span>
-df = pd.read_parquet(base + <span class="s">"agent_pull_requests.parquet"</span>)
-print(df[<span class="s">"agent"</span>].value_counts())</pre></div>
-      <div role="tabpanel" id="p2" aria-labelledby="t2" hidden><pre class="code"><span class="k">import</span> duckdb
-
-duckdb.sql(<span class="s">"""
-  SELECT agent, count(*) AS prs
-  FROM 'hf://datasets/mabujadallah/GitHub-Agentic-PR-Dataset/agent_pull_requests.parquet'
-  GROUP BY agent ORDER BY prs DESC
-"""</span>).show()</pre></div>
+      <p class="dsv-note">Review-comment and test-quality tables are listed on <a href="https://huggingface.co/datasets/mabujadallah/GitHub-Agentic-PR-Dataset" target="_blank" rel="noopener">Hugging Face</a>. The dataset extends <a href="https://huggingface.co/datasets/hao-li/AIDev" target="_blank" rel="noopener">AIDev</a> (Li et&nbsp;al., 2025).</p>
     </section>
 
     <section class="pub-list" id="cite" aria-label="Citation" style="padding-top:0">
@@ -295,25 +290,7 @@ duckdb.sql(<span class="s">"""
   </div>
 </footer>
 
-<script>
-(function(){
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.dsl-tabs [role=tab]'));
-  function pick(i, focus){
-    tabs.forEach(function(t, j){
-      t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1;
-      document.getElementById(t.getAttribute('aria-controls')).hidden = i !== j;
-    });
-    if(focus) tabs[i].focus();
-  }
-  tabs.forEach(function(t, i){
-    t.addEventListener('click', function(){ pick(i); });
-    t.addEventListener('keydown', function(e){
-      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if(d){ e.preventDefault(); pick((i + d + tabs.length) % tabs.length, true); }
-    });
-  });
-})();
-</script>
+<script src="css/dataset.js" defer></script>
 <script src="css/site.js" defer></script>
 </body>
 </html>
