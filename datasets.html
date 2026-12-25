@@ -108,58 +108,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/dataset.css">
 <style>
-  /* dataset-page extras, built on the shared tokens */
-  .ds-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:6px 0 4px}
-  .ds-stat{background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
-  .ds-stat .num{font-family:var(--display);font-weight:600;font-size:1.7rem;letter-spacing:-.02em;line-height:1}
-  .ds-stat .lbl{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-faint);margin-top:8px;display:block}
-  .ds-chips{display:flex;flex-wrap:wrap;gap:9px;margin:4px 0}
-  .ds-chip{font-family:var(--mono);font-size:12.5px;border:1px solid var(--line-strong);border-radius:999px;padding:6px 13px;color:var(--ink-soft);display:inline-flex;gap:8px;align-items:center}
-  .ds-chip b{color:var(--ink);font-weight:600}
-  .ds-table{width:100%;border-collapse:collapse;font-size:.93rem;margin-top:6px;overflow:hidden;border:1px solid var(--line);border-radius:var(--r)}
-  .ds-table th,.ds-table td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-  .ds-table thead th{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-faint);background:var(--paper)}
-  .ds-table td code{font-family:var(--mono);font-size:.85rem;color:var(--accent-deep)}
-  .ds-table tbody tr:last-child td{border-bottom:0}
-  .ds-table .n{font-family:var(--mono);white-space:nowrap;color:var(--ink-soft)}
-  .table-scroll{overflow-x:auto;border-radius:var(--r)}
   .code{margin-top:12px;background:#0d1017;color:#e7ebf2;border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-family:var(--mono);font-size:12.5px;line-height:1.7;overflow-x:auto;white-space:pre}
   html[data-theme="dark"] .code{background:#070a0f}
   .code .c{color:#6f7989}
   .code .k{color:#58A6FF}
   .code .s{color:#43b985}
-  .ds-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
-  .ds-btn{font-family:var(--mono);font-size:13px;border:1px solid var(--line-strong);border-radius:9px;padding:9px 16px;color:var(--ink);transition:.2s;display:inline-flex;align-items:center;gap:8px}
-  .ds-btn:hover{border-color:var(--accent);color:var(--accent)}
-  .ds-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-  .ds-btn.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
-  .ds-h2{font-family:var(--display);font-weight:600;font-size:1.45rem;letter-spacing:-.02em;margin:36px 0 4px}
+  .ds-h2{font-family:var(--display);font-weight:600;font-size:1.45rem;letter-spacing:-.02em;margin:0 0 4px}
   .ds-lead{color:var(--ink-soft);max-width:70ch;margin:.6rem 0 0}
-  /* interactive explorer: agent bar chart + sortable/filterable table */
-  .seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:9px;overflow:hidden;margin-bottom:16px}
-  .seg-btn{font-family:var(--mono);font-size:12.5px;padding:7px 14px;background:var(--paper-raised);color:var(--ink-soft);border:0;cursor:pointer;border-right:1px solid var(--line-strong)}
-  .seg-btn:last-child{border-right:0}
-  .seg-btn.is-active{background:var(--accent);color:#fff}
-  .ds-bars{display:flex;flex-direction:column;gap:13px}
-  .ds-bar-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:5px;font-size:.92rem}
-  .ds-bar-name{font-weight:600}
-  .ds-bar-val{font-family:var(--mono);font-size:12.5px;color:var(--ink-soft);white-space:nowrap}
-  .ds-bar-pct{color:var(--ink-faint)}
-  .ds-bar-track{height:12px;background:var(--paper);border:1px solid var(--line);border-radius:999px;overflow:hidden}
-  .ds-bar-fill{height:100%;border-radius:999px;transition:width .5s cubic-bezier(.4,0,.2,1)}
-  .a-claude{background:var(--accent)}
-  .a-cursor{background:#8957e5}
-  .a-copilot{background:#2da44e}
-  .a-devin{background:#bf8700}
-  .a-human{background:var(--ink-faint)}
-  .ds-filter{width:100%;max-width:340px;font-family:var(--mono);font-size:13px;padding:9px 13px;border:1px solid var(--line-strong);border-radius:9px;background:var(--paper-raised);color:var(--ink)}
-  .ds-filter:focus{outline:none;border-color:var(--accent)}
-  .ds-table th.sortable{cursor:pointer;user-select:none;white-space:nowrap}
-  .ds-table th.sortable:hover{color:var(--accent)}
-  .ds-table th.sortable::after{content:"⇅";opacity:.4;margin-left:6px;font-size:10px}
-  .ds-table th.sortable[aria-sort="ascending"]::after{content:"↑";opacity:1}
-  .ds-table th.sortable[aria-sort="descending"]::after{content:"↓";opacity:1}
 </style>
 <script>
   document.documentElement.classList.add('js');
@@ -196,113 +153,81 @@
 <main id="main">
   <div class="wrap">
     <div class="page-head">
-      <a class="back" href="index.html">← Back to home</a>
-      <span class="eyebrow" style="margin-top:14px">Open data · Dataset</span>
-      <h1>GitHub Agentic PR Dataset</h1>
-      <p>A large-scale, open dataset of <b>~1.96 million GitHub pull requests</b> authored by <b>AI coding agents</b> — Claude Code, Cursor, GitHub Copilot, and Devin — and by human developers, paired with their commits and file-level diffs. Built for research on agentic AI, automated code generation, bug-fixing, and <b>mining software repositories</b>.</p>
+      <a class="back" href="index.html" style="display:table">← Back to home</a>
+      <h1 style="margin-top:18px">GitHub Agentic PR Dataset</h1>
+      <p>Who opened <b>1,959,649 GitHub pull requests</b>, human or AI coding agent, with the commits and file-level diffs behind them. Open data for research on agentic AI, program repair, code review and mining software repositories.</p>
+      <div class="dsv-actions">
+        <a class="go" href="https://huggingface.co/datasets/mabujadallah/GitHub-Agentic-PR-Dataset" target="_blank" rel="noopener">Get it on Hugging Face</a>
+        <a class="alt" href="#load">Load it in Python</a>
+        <a class="alt" href="#cite">Cite</a>
+        <span>CC-BY-4.0, Parquet, 87 GB</span>
+      </div>
     </div>
 
-    <section aria-label="Dataset summary" style="padding-top:10px">
-      <div class="abs show" style="display:block">
-        This dataset compares how <b>autonomous coding agents</b> and humans contribute to real open-source projects. It links <b>1,959,649 pull requests</b> (773,513 agent-authored, 1,186,136 human-authored) to <b>6.7M+ commits</b> and <b>55M+ file-level change records</b> with raw <code>patch</code> diffs — and flags <b>422,618</b> of those PRs as bug-fixes.
-      </div>
-      <p class="ds-lead reveal" style="margin-top:14px">Extends <a href="https://huggingface.co/datasets/hao-li/AIDev" target="_blank" rel="noopener" style="color:var(--accent-deep);border-bottom:1px solid var(--accent-soft)">AIDev</a> (Li et&nbsp;al., 2025) — please cite the original work too.</p>
-
-      <div class="ds-stats reveal" style="margin-top:18px">
-        <div class="ds-stat"><span class="num">1.96M</span><span class="lbl">Pull requests</span></div>
-        <div class="ds-stat"><span class="num">773K</span><span class="lbl">Agent-authored PRs</span></div>
-        <div class="ds-stat"><span class="num">6.7M</span><span class="lbl">Commits</span></div>
-        <div class="ds-stat"><span class="num">55M</span><span class="lbl">File-level diffs</span></div>
-        <div class="ds-stat"><span class="num">422K</span><span class="lbl">Bug-fix PRs</span></div>
-        <div class="ds-stat"><span class="num">4</span><span class="lbl">Coding agents</span></div>
-      </div>
-
-      <div class="ds-actions reveal" style="margin-top:18px">
-        <a class="ds-btn primary" href="https://huggingface.co/datasets/mabujadallah/GitHub-Agentic-PR-Dataset" target="_blank" rel="noopener">View on Hugging Face →</a>
-        <a class="ds-btn" href="https://huggingface.co/datasets/mabujadallah/GitHub-Agentic-PR-Dataset/tree/main" target="_blank" rel="noopener">Browse files</a>
-        <span class="ds-chip"><b>License</b> CC-BY-4.0</span>
-        <span class="ds-chip"><b>Format</b> Parquet</span>
-        <span class="ds-chip"><b>Size</b> ~87 GB</span>
-      </div>
+    <section aria-label="Who opened the pull requests" style="padding-top:26px">
+      <figure class="dsv reveal" aria-label="1,959,649 pull requests: 1,186,136 by humans and 773,513 by four AI coding agents">
+        <div class="dsv-top"><div><b>1,186,136</b><span>opened by human developers</span></div><div><b>773,513</b><span>opened by AI agents</span></div></div>
+        <div class="dsv-bar" aria-hidden="true"><i style="flex:1186136;background:var(--h)"></i><i style="flex:773513;background:var(--ink)"></i></div>
+        <svg class="dsv-zoom" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M60.53 0H100V10H0Z"/></svg>
+        <div class="dsv-bar agents" aria-hidden="true"><i style="flex:419965;background:var(--c1)" title="Claude Code: 419,965"></i><i style="flex:200166;background:var(--c2)" title="Cursor: 200,166"></i><i style="flex:117863;background:var(--c3)" title="GitHub Copilot: 117,863"></i><i style="flex:35519;background:var(--c4)" title="Devin: 35,519"></i></div>
+        <ul class="dsv-list">
+          <li style="--k:var(--c1)"><b>419,965</b><span>Claude Code, 54.3%</span></li>
+          <li style="--k:var(--c2)"><b>200,166</b><span>Cursor, 25.9%</span></li>
+          <li style="--k:var(--c3)"><b>117,863</b><span>GitHub Copilot, 15.2%</span></li>
+          <li style="--k:var(--c4)"><b>35,519</b><span>Devin, 4.6%</span></li>
+        </ul>
+      </figure>
+      <p class="dsv-note reveal"><b>422,618</b> of the pull requests are labelled as bug fixes. The dataset extends <a href="https://huggingface.co/datasets/hao-li/AIDev" target="_blank" rel="noopener" style="color:var(--accent-deep)">AIDev</a> (Li et&nbsp;al., 2025).</p>
     </section>
 
-    <section aria-label="Agents covered">
-      <h2 class="ds-h2 reveal">Coding agents covered</h2>
-      <p class="ds-lead reveal">Every agent-authored pull request is labelled with the tool that produced it. Toggle humans in to see the full split.</p>
-      <div class="ds-explorer reveal" style="margin-top:16px">
-        <div class="seg" role="group" aria-label="Chart view">
-          <button type="button" class="seg-btn is-active" data-view="agents">Agents only</button>
-          <button type="button" class="seg-btn" data-view="all">Include humans</button>
+    <section aria-label="Tables" style="padding-top:0">
+      <h2 class="ds-h2 reveal">From pull request to patch</h2>
+      <p class="ds-lead reveal">Three levels of tables, each joined to the one above. Take only the level you need: nearly all of the 87 GB is <code>pr_commit_details</code>.</p>
+      <div class="dsm reveal">
+        <div class="dsm-level">
+          <div><h3>Pull requests</h3><p>Key: <code>id</code></p></div>
+          <table><tr><td><code>all_pull_requests</code></td><td>Every PR, human and agent</td><td>1,959,649</td></tr><tr><td><code>human_pull_requests</code></td><td>Human-authored only</td><td>1,186,136</td></tr><tr><td><code>agent_pull_requests</code></td><td>Focused subset of agent PRs</td><td>275,377</td></tr><tr><td><code>fix_classified_prs</code></td><td>Every PR, labelled fix or other</td><td>1,959,649</td></tr><tr><td><code>fix_prs_only</code></td><td>Bug fixes only</td><td>422,618</td></tr></table>
         </div>
-        <div class="ds-bars" id="agentBars">
-          <div class="ds-chips">
-            <span class="ds-chip"><b>Claude Code</b> 419,965 PRs</span>
-            <span class="ds-chip"><b>Cursor</b> 200,166 PRs</span>
-            <span class="ds-chip"><b>GitHub Copilot</b> 117,863 PRs</span>
-            <span class="ds-chip"><b>Devin</b> 35,519 PRs</span>
-            <span class="ds-chip"><b>Humans</b> 1,186,136 PRs</span>
-          </div>
+        <div class="dsm-level">
+          <div><h3>Commits</h3><p>Joins on <code>pr_id</code></p></div>
+          <table><tr><td><code>pr_commits</code></td><td>Commit metadata</td><td>6,737,000</td></tr><tr><td><code>fix_pr_commits</code></td><td>Commits in bug-fix PRs</td><td>1,156,238</td></tr></table>
+        </div>
+        <div class="dsm-level">
+          <div><h3>File changes</h3><p>Joins on <code>sha</code></p></div>
+          <table><tr><td><code>pr_commit_details</code></td><td>Per-file changes with raw patches</td><td>55,040,478</td></tr><tr><td><code>fix_pr_commit_details</code></td><td>Same, for bug-fix PRs</td><td>7,451,150</td></tr></table>
         </div>
       </div>
+      <p class="dsv-note reveal">Review-comment and test-quality tables are listed on <a href="https://huggingface.co/datasets/mabujadallah/GitHub-Agentic-PR-Dataset" target="_blank" rel="noopener" style="color:var(--accent-deep)">Hugging Face</a>.</p>
     </section>
 
-    <section aria-label="What's inside">
-      <h2 class="ds-h2 reveal">What&rsquo;s inside</h2>
-      <p class="ds-lead reveal">Nine Parquet tables span three levels — pull requests, commits, and file-level diffs — joined on <code>id</code> → <code>pr_id</code> → <code>sha</code>. Click a header to sort, or filter by name.</p>
-      <input type="search" id="filesFilter" class="ds-filter reveal" style="margin-top:14px" placeholder="Filter tables… (e.g. fix, commit)" aria-label="Filter tables" autocomplete="off">
-      <div class="table-scroll reveal" style="margin-top:12px">
-        <table class="ds-table" id="filesTable">
-          <thead>
-            <tr><th class="sortable" data-key="file">File</th><th class="sortable" data-key="rows">Rows</th><th>What it is</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><code>all_pull_requests</code></td><td class="n" data-n="1959649">1,959,649</td><td>The full corpus — every PR (human + agent).</td></tr>
-            <tr><td><code>agent_pull_requests</code></td><td class="n" data-n="275377">275,377</td><td>A focused collection of agent-authored PRs.</td></tr>
-            <tr><td><code>human_pull_requests</code></td><td class="n" data-n="1186136">1,186,136</td><td>Human-authored PRs only.</td></tr>
-            <tr><td><code>fix_classified_prs</code></td><td class="n" data-n="1959649">1,959,649</td><td>All PRs labelled with <code>type</code> (fix/other) and <code>source</code> (human/agent).</td></tr>
-            <tr><td><code>fix_prs_only</code></td><td class="n" data-n="422618">422,618</td><td>Only the PRs classified as bug-fixes.</td></tr>
-            <tr><td><code>pr_commits</code></td><td class="n" data-n="6737000">6,737,000</td><td>Commit metadata linked to PRs.</td></tr>
-            <tr><td><code>pr_commit_details</code></td><td class="n" data-n="55040478">55,040,478</td><td>File-level changes with raw <code>patch</code> diffs.</td></tr>
-            <tr><td><code>fix_pr_commits</code></td><td class="n" data-n="1156238">1,156,238</td><td>Commits belonging to bug-fix PRs.</td></tr>
-            <tr><td><code>fix_pr_commit_details</code></td><td class="n" data-n="7451150">7,451,150</td><td>File-level changes for bug-fix PRs.</td></tr>
-          </tbody>
-        </table>
+    <section id="load" aria-label="How to load" style="padding-top:0">
+      <h2 class="ds-h2 reveal">Load it</h2>
+      <div class="dsl-tabs" role="tablist" aria-label="Library">
+        <button type="button" role="tab" id="t0" aria-controls="p0" aria-selected="true">Datasets</button>
+        <button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">pandas</button>
+        <button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">DuckDB</button>
       </div>
-    </section>
-
-    <section aria-label="Use cases">
-      <h2 class="ds-h2 reveal">What you can do with it</h2>
-      <div class="ds-chips reveal" style="margin-top:14px">
-        <span class="ds-chip">Agent vs. human code analysis</span>
-        <span class="ds-chip">AI-generated PR detection</span>
-        <span class="ds-chip">Automated program repair</span>
-        <span class="ds-chip">Code generation &amp; instruction tuning</span>
-        <span class="ds-chip">Code-review modelling</span>
-        <span class="ds-chip">Mining software repositories (MSR)</span>
-        <span class="ds-chip">SWE-style benchmarks</span>
-      </div>
-    </section>
-
-    <section aria-label="How to load">
-      <h2 class="ds-h2 reveal">Load it in seconds</h2>
-      <p class="ds-lead reveal">Works out of the box with 🤗 Datasets, Pandas, Polars, and DuckDB.</p>
-      <pre class="code reveal"><span class="c"># Hugging Face Datasets — pick any table by config name</span>
-<span class="k">from</span> datasets <span class="k">import</span> load_dataset
+      <div role="tabpanel" id="p0" aria-labelledby="t0"><pre class="code"><span class="k">from</span> datasets <span class="k">import</span> load_dataset
 
 prs = load_dataset(<span class="s">"mabujadallah/GitHub-Agentic-PR-Dataset"</span>, split=<span class="s">"train"</span>)
 agent_prs = load_dataset(
     <span class="s">"mabujadallah/GitHub-Agentic-PR-Dataset"</span>,
     <span class="s">"agent_pull_requests"</span>, split=<span class="s">"train"</span>,
-)
-
-<span class="c"># Pandas</span>
-<span class="k">import</span> pandas <span class="k">as</span> pd
+)</pre></div>
+      <div role="tabpanel" id="p1" aria-labelledby="t1" hidden><pre class="code"><span class="k">import</span> pandas <span class="k">as</span> pd
 base = <span class="s">"hf://datasets/mabujadallah/GitHub-Agentic-PR-Dataset/"</span>
 df = pd.read_parquet(base + <span class="s">"agent_pull_requests.parquet"</span>)
-print(df[<span class="s">"agent"</span>].value_counts())</pre>
+print(df[<span class="s">"agent"</span>].value_counts())</pre></div>
+      <div role="tabpanel" id="p2" aria-labelledby="t2" hidden><pre class="code"><span class="k">import</span> duckdb
+
+duckdb.sql(<span class="s">"""
+  SELECT agent, count(*) AS prs
+  FROM 'hf://datasets/mabujadallah/GitHub-Agentic-PR-Dataset/agent_pull_requests.parquet'
+  GROUP BY agent ORDER BY prs DESC
+"""</span>).show()</pre></div>
     </section>
 
-    <section class="pub-list" aria-label="Citation" style="padding-top:14px">
+    <section class="pub-list" id="cite" aria-label="Citation" style="padding-top:0">
       <h2 class="ds-h2 reveal">Cite this dataset</h2>
       <article class="pub reveal">
         <div class="tags"><span class="tag merged">Dataset</span><span class="tag venue">Hugging Face · CC-BY-4.0</span></div>
@@ -365,70 +290,21 @@ print(df[<span class="s">"agent"</span>].value_counts())</pre>
 
 <script>
 (function(){
-  // --- agent breakdown bar chart (real per-agent PR counts) ---
-  var DATA = [
-    {name:'Claude Code',   prs:419965,  agent:true,  cls:'a-claude'},
-    {name:'Cursor',        prs:200166,  agent:true,  cls:'a-cursor'},
-    {name:'GitHub Copilot',prs:117863,  agent:true,  cls:'a-copilot'},
-    {name:'Devin',         prs:35519,   agent:true,  cls:'a-devin'},
-    {name:'Humans',        prs:1186136, agent:false, cls:'a-human'}
-  ];
-  var mount = document.getElementById('agentBars');
-  var seg = document.querySelector('.ds-explorer .seg');
-  var view = 'agents';
-  var fmt = function(n){ return n.toLocaleString('en-US'); };
-  function render(){
-    if(!mount) return;
-    var rows = DATA.filter(function(d){ return view === 'all' || d.agent; });
-    var total = rows.reduce(function(s,d){ return s + d.prs; }, 0);
-    var max = Math.max.apply(null, rows.map(function(d){ return d.prs; }));
-    mount.innerHTML = rows.map(function(d){
-      var pct = (d.prs / total * 100), w = (d.prs / max * 100);
-      return '<div class="ds-bar">' +
-        '<div class="ds-bar-head"><span class="ds-bar-name">' + d.name + '</span>' +
-        '<span class="ds-bar-val">' + fmt(d.prs) + ' <span class="ds-bar-pct">' + pct.toFixed(1) + '%</span></span></div>' +
-        '<div class="ds-bar-track"><div class="ds-bar-fill ' + d.cls + '" style="width:' + w.toFixed(1) + '%"></div></div>' +
-      '</div>';
-    }).join('');
-  }
-  render();
-  if(seg){
-    seg.addEventListener('click', function(e){
-      var b = e.target.closest('.seg-btn'); if(!b) return;
-      view = b.getAttribute('data-view');
-      Array.prototype.forEach.call(seg.querySelectorAll('.seg-btn'), function(x){ x.classList.toggle('is-active', x === b); });
-      render();
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.dsl-tabs [role=tab]'));
+  function pick(i, focus){
+    tabs.forEach(function(t, j){
+      t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = i !== j;
     });
+    if(focus) tabs[i].focus();
   }
-
-  // --- sortable + filterable files table ---
-  var table = document.getElementById('filesTable');
-  var filter = document.getElementById('filesFilter');
-  if(table){
-    var tbody = table.tBodies[0];
-    var rows = Array.prototype.slice.call(tbody.rows);
-    var dir = 1, sortKey = null;
-    Array.prototype.forEach.call(table.querySelectorAll('th.sortable'), function(th){
-      th.addEventListener('click', function(){
-        var key = th.getAttribute('data-key');
-        dir = (sortKey === key) ? -dir : 1; sortKey = key;
-        Array.prototype.forEach.call(table.querySelectorAll('th'), function(x){ x.removeAttribute('aria-sort'); });
-        th.setAttribute('aria-sort', dir > 0 ? 'ascending' : 'descending');
-        rows.slice().sort(function(a,b){
-          var va, vb;
-          if(key === 'rows'){ va = +a.cells[1].getAttribute('data-n'); vb = +b.cells[1].getAttribute('data-n'); }
-          else { va = a.cells[0].textContent.trim().toLowerCase(); vb = b.cells[0].textContent.trim().toLowerCase(); }
-          return va < vb ? -dir : va > vb ? dir : 0;
-        }).forEach(function(r){ tbody.appendChild(r); });
-      });
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ pick(i); });
+    t.addEventListener('keydown', function(e){
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if(d){ e.preventDefault(); pick((i + d + tabs.length) % tabs.length, true); }
     });
-    if(filter){
-      filter.addEventListener('input', function(){
-        var q = filter.value.trim().toLowerCase();
-        rows.forEach(function(r){ r.style.display = (!q || r.textContent.toLowerCase().indexOf(q) > -1) ? '' : 'none'; });
-      });
-    }
-  }
+  });
 })();
 </script>
 <script src="css/site.js" defer></script>

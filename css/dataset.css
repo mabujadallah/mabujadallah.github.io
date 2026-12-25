@@ -1,0 +1,52 @@
+/* Dataset composition figure + table map. Shared by index, /ar/ and datasets. */
+.dsv{--h:#a3abb8;--c1:#0969DA;--c2:#d9730d;--c3:#1a9e77;--c4:#8957e5;margin:0}
+html[data-theme="dark"] .dsv{--h:#596376;--c1:#3b8eea;--c2:#d9731a;--c3:#22a37d;--c4:#9a74ea}
+.dsv-top{display:flex;justify-content:space-between;gap:16px;margin-bottom:10px}
+.dsv-top div:last-child{width:39.47%;flex:none}
+.dsv-top b,.dsv-list b{display:block;font-family:var(--display);font-weight:600;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15}
+.dsv-top b{font-size:clamp(1.25rem,3.4vw,2.1rem)}
+.dsv-top span,.dsv-list span{color:var(--ink-soft);font-size:.93rem}
+.dsv-bar{display:flex;gap:2px;height:34px}
+.dsv-bar i{display:block;min-width:3px;transition:opacity .15s}
+.dsv-bar i:first-child{border-start-start-radius:4px;border-end-start-radius:4px}
+.dsv-bar i:last-child{border-start-end-radius:4px;border-end-end-radius:4px}
+.dsv-bar.agents{height:58px}
+.dsv-zoom{display:block;width:100%;height:46px;fill:var(--line)}
+[dir="rtl"] .dsv-zoom{transform:scaleX(-1)}
+.dsv-list{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px 24px}
+.dsv-list li{border-top:3px solid var(--k);padding-top:9px}
+.dsv-list b{font-size:1.25rem}
+.dsv:has(.agents i:hover) .agents i:not(:hover){opacity:.4}
+.dsv-note{margin:26px 0 0;color:var(--ink-soft);max-width:68ch}
+.dsv-note b{color:var(--ink);font-weight:600}
+.dsv-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:20px}
+.dsv-actions .go{background:var(--accent-deep);color:#fff;border-radius:9px;padding:10px 18px;font-weight:500}
+html[data-theme="dark"] .dsv-actions .go{color:#0d1017}
+.dsv-actions .alt{color:var(--accent-deep);border-bottom:1px solid var(--accent-soft)}
+.dsv-actions span{color:var(--ink-soft);font-size:.9rem}
+
+/* table map: each level hangs off the key of the one above it */
+.dsm{margin:22px 0 0;border-top:1px solid var(--line-strong)}
+.dsm-level{display:grid;grid-template-columns:210px 1fr;gap:8px 32px;padding:20px 0;border-bottom:1px solid var(--line)}
+.dsm-level h3{font-family:var(--display);font-size:1.08rem;font-weight:600;margin:0}
+.dsm-level p{margin:5px 0 0;color:var(--ink-soft);font-size:.88rem}
+.dsm-level code{font-family:var(--mono);font-size:.84rem}
+.dsm-level p code{color:var(--accent-deep)}
+.dsm table{width:100%;border-collapse:collapse;font-size:.93rem}
+.dsm td{padding:6px 0;vertical-align:baseline;border:0}
+.dsm td:first-child{width:245px;padding-inline-end:16px}
+.dsm td:last-child{width:110px;text-align:end;font-family:var(--mono);font-size:.86rem;font-variant-numeric:tabular-nums}
+.dsm td:nth-child(2){color:var(--ink-soft)}
+.dsl-tabs{display:flex;gap:22px;border-bottom:1px solid var(--line-strong);margin-top:16px}
+.dsl-tabs button{font:500 .93rem var(--body);background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:9px 0;color:var(--ink-soft);cursor:pointer}
+.dsl-tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--accent)}
+.dsl-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:720px){
+  .dsv-list{grid-template-columns:1fr 1fr}
+  .dsv-top span{font-size:.84rem}
+  .dsm-level{grid-template-columns:1fr}
+  .dsm tr{display:grid;grid-template-columns:1fr auto;padding:7px 0}
+  .dsm td,.dsm td:first-child,.dsm td:last-child{width:auto;padding:0}
+  .dsm td:nth-child(2){grid-row:2;grid-column:1/-1;font-size:.88rem}
+}
+.pub .venue a{overflow-wrap:anywhere}

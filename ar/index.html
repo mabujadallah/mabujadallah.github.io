@@ -71,6 +71,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Tajawal:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/dataset.css">
 <style>
   :root{
     --paper:#F5F6F8;
@@ -750,38 +751,27 @@ body{
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow">بيانات مفتوحة</span>
-      <h2>مجموعة بيانات لطلبات الدمج الوكيلة</h2>
-      <p>البيانات المفتوحة وراء البحث: كيف يساهم وكلاء البرمجة والمطورون البشر، على نطاق ملايين طلبات الدمج.</p>
+      <h2>من فتح 1.96 مليون طلب دمج؟</h2>
+      <p>مجموعة البيانات المفتوحة وراء أبحاثي. كل طلب دمج مصنّف: فتحه إنسان، أو وكيل برمجة محدد بالاسم.</p>
     </div>
-
-    <div class="statband reveal" aria-label="Dataset at a glance">
-      <div class="stat"><span class="num">1.96M</span><span class="lab">طلب دمج</span></div>
-      <div class="stat agent"><span class="num">773K</span><span class="lab">من وكلاء الذكاء الاصطناعي</span></div>
-      <div class="stat"><span class="num">6.7M</span><span class="lab">commits</span></div>
-      <div class="stat"><span class="num">55M</span><span class="lab">تغيير على مستوى الملف</span></div>
+    <figure class="dsv reveal" aria-label="1,959,649 طلب دمج: 1,186,136 من مطورين بشر و773,513 من أربعة وكلاء ذكاء اصطناعي">
+        <div class="dsv-top"><div><b>1,186,136</b><span>فتحها مطورون بشر</span></div><div><b>773,513</b><span>فتحها وكلاء الذكاء الاصطناعي</span></div></div>
+        <div class="dsv-bar" aria-hidden="true"><i style="flex:1186136;background:var(--h)"></i><i style="flex:773513;background:var(--ink)"></i></div>
+        <svg class="dsv-zoom" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M60.53 0H100V10H0Z"/></svg>
+        <div class="dsv-bar agents" aria-hidden="true"><i style="flex:419965;background:var(--c1)" title="Claude Code: 419,965"></i><i style="flex:200166;background:var(--c2)" title="Cursor: 200,166"></i><i style="flex:117863;background:var(--c3)" title="GitHub Copilot: 117,863"></i><i style="flex:35519;background:var(--c4)" title="Devin: 35,519"></i></div>
+        <ul class="dsv-list">
+          <li style="--k:var(--c1)"><b>419,965</b><span>Claude Code, 54.3%</span></li>
+          <li style="--k:var(--c2)"><b>200,166</b><span>Cursor, 25.9%</span></li>
+          <li style="--k:var(--c3)"><b>117,863</b><span>GitHub Copilot, 15.2%</span></li>
+          <li style="--k:var(--c4)"><b>35,519</b><span>Devin, 4.6%</span></li>
+        </ul>
+      </figure>
+    <p class="dsv-note reveal">طلبات الدمج مرتبطة بـ <b>6.7 مليون commit</b> و<b>55 مليون تغيير على مستوى الملف</b>. ومن طلبات الدمج <b>422,618</b> مصنّفة كإصلاح أخطاء.</p>
+    <div class="dsv-actions reveal">
+      <a class="go" href="datasets.html">استكشف مجموعة البيانات</a>
+      <a class="alt" href="https://huggingface.co/datasets/mabujadallah/GitHub-Agentic-PR-Dataset" target="_blank" rel="noopener">Hugging Face</a>
+      <span dir="ltr">CC-BY-4.0, Parquet, 87 GB</span>
     </div>
-
-    <div class="pubs">
-      <article class="pub reveal">
-        <div class="pub-state">
-          <span class="tag merged">
-            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2.5 4.5A1.5 1.5 0 0 1 4 3h8a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 12 13H4a1.5 1.5 0 0 1-1.5-1.5v-7Zm1.5 0v2h8v-2H4Zm8 3.5H4v1.5h8V8Z"/></svg>
-            Dataset
-          </span>
-          <span class="tag venue">Hugging Face · CC-BY-4.0</span>
-        </div>
-        <div>
-          <h3>GitHub Agentic PR Dataset</h3>
-          <div class="finding">طلبات دمج من <b>Claude Code وCursor وGitHub Copilot وDevin</b> إلى جانب مطورين بشر، مع الـ commits وتغييرات الملفات وتصنيفات إصلاح الأخطاء. متاحة للبحث.</div>
-          <div class="meta">
-            <span>Parquet · ~87 GB</span>
-            <a href="datasets.html">Details →</a>
-            <a href="https://huggingface.co/datasets/mabujadallah/GitHub-Agentic-PR-Dataset" target="_blank" rel="noopener">View on Hugging Face →</a>
-          </div>
-        </div>
-      </article>
-    </div>
-    <a class="more-link reveal" href="datasets.html">استكشف مجموعة البيانات ←</a>
   </div>
 </section>
 

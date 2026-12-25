@@ -67,7 +67,7 @@
     {
       "type": "Page",
       "title": "GitHub Agentic PR Dataset — schema & loading",
-      "snippet": "Full schema, fields, and loading examples (Hugging Face datasets, Polars, pandas) for the 39.5M-PR dataset, plus analyses you can run.",
+      "snippet": "Full schema, fields, and loading examples (Hugging Face datasets, Polars, pandas) for the 1.96M-PR dataset, plus analyses you can run.",
       "url": "datasets.html",
       "tags": ["dataset", "schema", "polars", "duckdb", "huggingface"]
     },
