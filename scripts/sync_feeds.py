@@ -148,7 +148,7 @@ PAGE = Template("""<!doctype html>
 <meta name="description" content="$desc">
 <meta name="author" content="$author">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0969DA">
+<meta name="theme-color" content="#0c0f14">
 <link rel="canonical" href="$canonical">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="alternate" type="application/rss+xml" title="$author — Writing" href="/feed.xml">
@@ -165,12 +165,13 @@ PAGE = Template("""<!doctype html>
 <meta name="twitter:image" content="$image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/shell.css">
 <script>
   document.documentElement.classList.add('js');
   (function(){try{
-    var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+    var t=localStorage.getItem('theme')||'dark';
     if(t==='dark')document.documentElement.setAttribute('data-theme','dark');
   }catch(e){}})();
 </script>
@@ -183,12 +184,18 @@ PAGE = Template("""<!doctype html>
   <div class="wrap nav-inner">
     <a class="brand" href="../index.html"><span class="mono-badge">MA</span><span>Mahmoud&nbsp;Abujadallah</span></a>
     <nav class="nav-links" aria-label="Primary">
-      <a href="../index.html#research">Research</a>
-      <a href="../publications.html">Publications</a>
-      <a href="../datasets.html">Data</a>
-      <a href="../projects.html">Projects</a>
-      <a href="../media.html" aria-current="page">Writing &amp; Talks</a>
-      <a href="../index.html#about">About</a>
+      <a href="../index.html">README.md</a>
+      <span class="dir">research/</span>
+      <a class="in" href="../publications.html">papers <i>+4</i></a>
+      <a class="in" href="../datasets.html">dataset <i>1.96M</i></a>
+      <span class="dir">work/</span>
+      <a class="in" href="../projects.html">projects</a>
+      <a class="in" href="../index.html#experience">experience</a>
+      <a class="in" href="../index.html#education">education</a>
+      <span class="dir">writing/</span>
+      <a class="in" href="../media.html" aria-current="page">articles</a>
+      <span class="dir">contact/</span>
+      <a class="in" href="mailto:m.abujadallah@gmail.com">email</a>
     </nav>
     <div class="nav-tools">
       <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">
@@ -199,6 +206,7 @@ PAGE = Template("""<!doctype html>
   </div>
 </header>
 
+<nav class="files" aria-label="Files"><a href="../index.html">README.md</a><a href="../publications.html">papers</a><a href="../datasets.html">dataset</a><a href="../projects.html">projects</a><a href="../media.html" aria-current="page">articles</a></nav>
 <main id="main">
   <div class="wrap $layout_class">
     <article class="article-main">
@@ -257,7 +265,7 @@ def render_rail(all_posts, current_slug, limit=6):
             '        <ul class="rail-list">\n'
             f'{items}\n'
             '        </ul>\n'
-            '        <a class="rail-all" href="../media.html">All writing &amp; talks →</a>\n'
+            '        <a class="rail-all" href="../media.html">All writing &amp; talks</a>\n'
             '      </div>\n'
             '    </aside>')
     return rail, "article-layout"

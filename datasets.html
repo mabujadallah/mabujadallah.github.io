@@ -8,7 +8,7 @@
 <meta name="keywords" content="GitHub Agentic PR Dataset, AI coding agents, agentic pull requests, Claude Code, Cursor, GitHub Copilot, Devin, code generation dataset, bug fix dataset, mining software repositories, MSR, software engineering, LLM, open data">
 <meta name="author" content="Mahmoud S. Y. Abujadallah">
 <meta name="author" content="Mohammed Sayagh">
-<meta name="theme-color" content="#0969DA">
+<meta name="theme-color" content="#0c0f14">
 <link rel="canonical" href="https://mabujadallah.github.io/datasets.html">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="alternate" type="application/rss+xml" title="Mahmoud S. Y. Abujadallah — Writing" href="/feed.xml">
@@ -106,7 +106,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/dataset.css">
 <style>
@@ -118,10 +118,11 @@
   .ds-h2{font-family:var(--display);font-weight:600;font-size:1.45rem;letter-spacing:-.02em;margin:0 0 4px}
   .ds-lead{color:var(--ink-soft);max-width:70ch;margin:.6rem 0 0}
 </style>
+<link rel="stylesheet" href="css/shell.css">
 <script>
   document.documentElement.classList.add('js');
   (function(){try{
-    var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+    var t=localStorage.getItem('theme')||'dark';
     if(t==='dark')document.documentElement.setAttribute('data-theme','dark');
   }catch(e){}})();
 </script>
@@ -134,12 +135,18 @@
   <div class="wrap nav-inner">
     <a class="brand" href="index.html"><span class="mono-badge"><svg width="24" viewBox="6 24 96 68" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M16,86 V36 L44,62 72,36 V86"/><path d="M94,34 V72 C94,82 86,86 77,83"/></g><g fill="currentColor"><circle cx="16" cy="36" r="8"/><circle cx="44" cy="62" r="10"/><circle cx="72" cy="36" r="8"/><circle cx="94" cy="34" r="8"/></g></svg></span><span>Mahmoud&nbsp;Abujadallah</span></a>
     <nav class="nav-links" aria-label="Primary">
-      <a href="index.html#research">Research</a>
-      <a href="publications.html">Publications</a>
-      <a href="datasets.html" aria-current="page">Data</a>
-      <a href="projects.html">Projects</a>
-      <a href="media.html">Writing &amp; Talks</a>
-      <a href="index.html#about">About</a>
+      <a href="index.html">README.md</a>
+      <span class="dir">research/</span>
+      <a class="in" href="publications.html">papers <i>+4</i></a>
+      <a class="in" href="datasets.html" aria-current="page">dataset <i>1.96M</i></a>
+      <span class="dir">work/</span>
+      <a class="in" href="projects.html">projects</a>
+      <a class="in" href="index.html#experience">experience</a>
+      <a class="in" href="index.html#education">education</a>
+      <span class="dir">writing/</span>
+      <a class="in" href="media.html">articles</a>
+      <span class="dir">contact/</span>
+      <a class="in" href="mailto:m.abujadallah@gmail.com">email</a>
     </nav>
     <div class="nav-tools">
       <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">
@@ -150,11 +157,11 @@
   </div>
 </header>
 
+<nav class="files" aria-label="Files"><a href="index.html">README.md</a><a href="publications.html">papers</a><a href="datasets.html" aria-current="page">dataset</a><a href="projects.html">projects</a><a href="media.html">articles</a></nav>
 <main id="main">
   <div class="wrap">
     <div class="page-head">
-      <a class="back" href="index.html" style="display:table">← Back to home</a>
-      <h1 style="margin-top:18px">GitHub Agentic PR Dataset</h1>
+      <h1>GitHub Agentic PR Dataset</h1>
       <p>Who opened <b>1,959,649 GitHub pull requests</b>, human or AI coding agent, with the commits and file-level diffs behind them. Open data for research on agentic AI, program repair, code review and mining software repositories.</p>
       <div class="dsv-actions">
         <a class="go" href="https://huggingface.co/datasets/mabujadallah/GitHub-Agentic-PR-Dataset" target="_blank" rel="noopener">Get it on Hugging Face</a>
@@ -236,7 +243,7 @@ duckdb.sql(<span class="s">"""
         <p class="venue">Hugging Face Datasets · <a href="https://huggingface.co/datasets/mabujadallah/GitHub-Agentic-PR-Dataset" target="_blank" rel="noopener" style="color:var(--accent-deep)">huggingface.co/datasets/mabujadallah/GitHub-Agentic-PR-Dataset</a></p>
         <div class="links">
           <button type="button" class="cite">Cite</button>
-          <a href="https://huggingface.co/datasets/mabujadallah/GitHub-Agentic-PR-Dataset" target="_blank" rel="noopener">Hugging Face →</a>
+          <a href="https://huggingface.co/datasets/mabujadallah/GitHub-Agentic-PR-Dataset" target="_blank" rel="noopener">Hugging Face</a>
         </div>
         <pre class="bib">@misc{abujadallah_github_agentic_pr_dataset,
   title        = {GitHub Agentic PR Dataset: Pull Requests from AI Coding Agents and Humans},
@@ -254,8 +261,8 @@ duckdb.sql(<span class="s">"""
         <p class="venue">This dataset extends <a href="https://huggingface.co/datasets/hao-li/AIDev" target="_blank" rel="noopener" style="color:var(--accent-deep)">AIDev</a> — please cite the original work too.</p>
         <div class="links">
           <button type="button" class="cite">Cite</button>
-          <a href="https://arxiv.org/abs/2507.15003" target="_blank" rel="noopener">arXiv →</a>
-          <a href="https://huggingface.co/datasets/hao-li/AIDev" target="_blank" rel="noopener">AIDev dataset →</a>
+          <a href="https://arxiv.org/abs/2507.15003" target="_blank" rel="noopener">arXiv</a>
+          <a href="https://huggingface.co/datasets/hao-li/AIDev" target="_blank" rel="noopener">AIDev dataset</a>
         </div>
         <pre class="bib">@misc{li2025aiteammates,
   title         = {The Rise of AI Teammates in Software Engineering (SE) 3.0: How Autonomous Coding Agents Are Reshaping Software Engineering},
@@ -270,7 +277,7 @@ duckdb.sql(<span class="s">"""
     </section>
 
     <section aria-label="Related research" style="padding-top:0">
-      <p class="ds-lead reveal">Related work: <a href="publications.html" style="color:var(--accent-deep);border-bottom:1px solid var(--accent-soft)">my MSR 2026 study on why agentic pull-request fixes get rejected →</a></p>
+      <p class="ds-lead reveal">Related work: <a href="publications.html" style="color:var(--accent-deep);border-bottom:1px solid var(--accent-soft)">my MSR 2026 study on why agentic pull-request fixes get rejected</a></p>
     </section>
   </div>
 </main>

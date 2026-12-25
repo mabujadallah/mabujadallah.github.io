@@ -13,16 +13,16 @@
 <title>Page not found (404) — Mahmoud S. Y. Abujadallah</title>
 <meta name="description" content="The page you were looking for doesn't exist. Head back to Mahmoud Abujadallah's homepage.">
 <meta name="robots" content="noindex, follow">
-<meta name="theme-color" content="#0969DA">
+<meta name="theme-color" content="#0c0f14">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="alternate" type="application/rss+xml" title="Mahmoud S. Y. Abujadallah — Writing" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css">
 <script>
   (function(){try{
-    var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+    var t=localStorage.getItem('theme')||'dark';
     if(t==='dark')document.documentElement.setAttribute('data-theme','dark');
   }catch(e){}})();
 </script>
@@ -36,6 +36,7 @@
   .nf .links a:hover{border-color:var(--accent);color:var(--accent)}
   .nf .links a.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 </style>
+<link rel="stylesheet" href="/css/shell.css">
 </head>
 <body>
 <main class="wrap nf">
@@ -44,7 +45,7 @@
     <h1>This page took a wrong branch</h1>
     <p>The page you're looking for was moved, renamed, or never merged. Let's get you back on <code>main</code>.</p>
     <div class="links">
-      <a class="primary" href="/">← Home</a>
+      <a class="primary" href="/">Home</a>
       <a href="/publications.html">Publications</a>
       <a href="/datasets.html">Data</a>
       <a href="/media.html">Writing &amp; Talks</a>
