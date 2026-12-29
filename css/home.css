@@ -97,4 +97,6 @@ body.front{overflow-x:clip}
   .bg .dq-body>div{padding:4px 18px}.bg .tl,}
 .f3 b{white-space:nowrap;font-size:2.5rem}.f3 span{text-align:center}
 .home p.in{margin-top:-16px}
+.first .acts span{flex-basis:100%}
+@media(max-width:899px) and (max-height:740px){.step.first{padding-top:18px}.story h1{font-size:1.9rem}.first .acts{margin-top:16px}.first p{margin-top:12px}}
 @media(max-width:899px){.f3 b{font-size:2.4rem}.f3 span{font-size:1.6rem}}

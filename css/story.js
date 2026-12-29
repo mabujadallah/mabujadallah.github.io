@@ -35,13 +35,25 @@
     var mx = bx + bw / 2, my = by + bh / 2, pts, i, x, y;
 
     // 1 portrait, standing on the bottom edge
-    var c = small ? Math.min(W / D.c, H * 0.43 / D.p.length) : Math.min(bw / D.c, (H - 84) / D.p.length), ox = mx - c * D.c / 2, oy = H - c * D.p.length + c;
+    var act = document.querySelector('.first .acts'), room = act ? H - 14 - (act.getBoundingClientRect().bottom - act.closest('.story').getBoundingClientRect().top) : H;
+    var c = small ? Math.min(W / D.c, Math.min(H * 0.43, Math.max(room, 110)) / D.p.length) : Math.min(bw / D.c, (H - 84) / D.p.length), ox = mx - c * D.c / 2, oy = H - c * D.p.length + c;
     st = [face.map(function (f) {
       var v = dark ? f[2] / 9 : 1 - f[2] / 9; if (f[3]) v = 0.45 + v * 0.55;
       return [ox + f[0] * c, oy + f[1] * c, c * (0.26 + 0.68 * v), 0.4 + 0.6 * v, f[3] ? 'no' : 'ink'];
     })];
 
-    // 2 two phones, 33 x 62 cells each: a list of dated positions, and a recitation being checked
+    // 2 the computer center and the systems around it
+    c = small ? 5 : 7.4; pts = []; labels = []; var n = D.s.length, rx = bw * (small ? 0.36 : 0.37), ry = bh * 0.37;
+    function block(x0, y0, m, k) { for (var a = 0; a < m; a++) for (var b = 0; b < m; b++) pts.push([x0 + (a - m / 2) * c, y0 + (b - m / 2) * c, c * 0.76, 1, k]); }
+    block(mx, my, 13, 'ok'); labels.push([D.h, mx, my + c * 6.5 + 18, 1]);
+    D.s.forEach(function (s, j) {
+      var t = -Math.PI / 2 + j * 2 * Math.PI / n, x1 = mx + Math.cos(t) * rx, y1 = my + Math.sin(t) * ry, len = Math.hypot(x1 - mx, y1 - my), L = Math.round(len / 11);
+      block(x1, y1, 7, j % 2 ? 'blue' : 'ink'); labels.push([s, x1, y1 + c * 3.5 + 15, 0]);
+      for (var a = 0; a < L; a++) { var f = 0.2 + 0.66 * a / L; pts.push([mx + (x1 - mx) * f, my + (y1 - my) * f, 3, 0.75, 'soft', (x1 - mx) * 0.66 / L, (y1 - my) * 0.66 / L]); }
+    });
+    st.push(shape(pts));
+
+    // 3 two phones, 33 x 62 cells each: a list of dated positions, and a recitation being checked
     c = Math.min(bh / 68, bw / 73); oy = my - c * 34; pts = []; apps = [];
     var dim = [], wave = [3, 7, 12, 6, 15, 10, 18, 9, 5, 13, 17, 8, 11, 4];
     [0, 1].forEach(function (w) {
@@ -68,17 +80,6 @@
       }
     });
     st.push(shape(pts.concat(dim)));
-
-    // 3 the computer center and the systems around it
-    c = small ? 5 : 7.4; pts = []; labels = []; var n = D.s.length, rx = bw * (small ? 0.36 : 0.37), ry = bh * 0.37;
-    function block(x0, y0, m, k) { for (var a = 0; a < m; a++) for (var b = 0; b < m; b++) pts.push([x0 + (a - m / 2) * c, y0 + (b - m / 2) * c, c * 0.76, 1, k]); }
-    block(mx, my, 13, 'ok'); labels.push([D.h, mx, my + c * 6.5 + 18, 1]);
-    D.s.forEach(function (s, j) {
-      var t = -Math.PI / 2 + j * 2 * Math.PI / n, x1 = mx + Math.cos(t) * rx, y1 = my + Math.sin(t) * ry, len = Math.hypot(x1 - mx, y1 - my), L = Math.round(len / 11);
-      block(x1, y1, 7, j % 2 ? 'blue' : 'ink'); labels.push([s, x1, y1 + c * 3.5 + 15, 0]);
-      for (var a = 0; a < L; a++) { var f = 0.2 + 0.66 * a / L; pts.push([mx + (x1 - mx) * f, my + (y1 - my) * f, 3, 0.75, 'soft', (x1 - mx) * 0.66 / L, (y1 - my) * 0.66 / L]); }
-    });
-    st.push(shape(pts));
 
     // 4 a lecture hall with 120 seats
     pts = []; var rows = [12, 15, 18, 21, 25, 29], R0 = Math.min(bw * 0.5, bh * 0.86), cy = by + bh * (small ? 0.92 : 0.9), z = R0 * 0.052;
@@ -118,7 +119,7 @@
       var c = e < 0.5 ? p[4] : q[4]; if (c !== last) { cx.fillStyle = col[c]; last = c; }
       cx.globalAlpha = al; cx.fillRect(x, y, z, z);
     }
-    names(apps, s - 1); names(labels, s - 2);
+    names(labels, s - 1); names(apps, s - 2);
     cx.globalAlpha = 1;
   }
   function names(list, off) {
@@ -136,6 +137,7 @@
   new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(root);
   new MutationObserver(function () { colors(); layout(); }).observe(html, { attributes: true, attributeFilter: ['data-theme'] });
   addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') { mouse.x = e.clientX; mouse.y = e.clientY; } });
+  if (document.fonts) document.fonts.ready.then(layout);
   var lw = innerWidth; addEventListener('resize', function () { if (innerWidth !== lw || innerWidth > 900) { lw = innerWidth; layout(); } });
   colors(); layout(); requestAnimationFrame(loop);
 })();
