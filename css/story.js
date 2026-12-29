@@ -1,16 +1,16 @@
-/* One set of squares, five shapes: portrait, app, systems, lecture hall, finding. */
+/* One set of squares, five shapes: code editor, systems, apps, lecture hall, finding. */
 (function () {
   var root = document.querySelector('.story'), cv = root && root.querySelector('canvas');
   if (!cv) return;
   var cx = cv.getContext('2d'), html = document.documentElement, rtl = html.dir === 'rtl';
   var still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   var D = JSON.parse(root.querySelector('script[type="application/json"]').textContent);
-  var face = [], W, H, col = {}, st = [], labels = [], apps = [], cur = -1, seed = 7, born = 0, visible = true, mouse = { x: -999, y: -999 }, fam;
+  var N = 5000, all = [], W, H, col = {}, st = [], labels = [], apps = [], cur = -1, seed = 7, born = 0, visible = true, mouse = { x: -999, y: -999 }, fam;
   function rand() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-  D.p.forEach(function (row, y) { for (var x = 0; x < D.c; x++) if (row[x] !== '.') face.push([x, y, +row[x], D.r[y][x] === '1']); });
-  var N = face.length, rnd = face.map(function () { return [rand(), rand(), rand(), rand()]; });
+  while (all.length < N) all.push(all.length);
+  var rnd = all.map(function () { return [rand(), rand(), rand(), rand()]; });
   // a shuffled index per dot, so every shape draws from all over the previous one
-  var mix = face.map(function (f, i) { return i; }).sort(function (a, b) { return rnd[a][2] - rnd[b][2]; });
+  var mix = all.slice().sort(function (a, b) { return rnd[a][2] - rnd[b][2]; });
 
   function colors() {
     var c = getComputedStyle(html), g = function (n) { return c.getPropertyValue(n).trim(); };
@@ -28,19 +28,38 @@
     return out;
   }
   function layout() {
-    var d = Math.min(devicePixelRatio || 1, 2), dark = html.getAttribute('data-theme') === 'dark';
+    var d = Math.min(devicePixelRatio || 1, 2);
     W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
     var small = W < 900, pad = small ? 20 : Math.max(44, (W - 1360) / 2);
     var bw = small ? W - pad * 2 : W * 0.54 - pad, bx = small || rtl ? pad : W - pad - bw, by = small ? 80 : 104, bh = small ? H * 0.46 : H - 176;
     var mx = bx + bw / 2, my = by + bh / 2, pts, i, x, y;
 
-    // 1 portrait, standing on the bottom edge
-    var act = document.querySelector('.first .acts'), room = act ? H - 14 - (act.getBoundingClientRect().bottom - act.closest('.story').getBoundingClientRect().top) : H;
-    var c = small ? Math.min(W / D.c, Math.min(H * 0.43, Math.max(room, 110)) / D.p.length) : Math.min(bw / D.c, (H - 84) / D.p.length), ox = mx - c * D.c / 2, oy = H - c * D.p.length + c;
-    st = [face.map(function (f) {
-      var v = dark ? f[2] / 9 : 1 - f[2] / 9; if (f[3]) v = 0.45 + v * 0.55;
-      return [ox + f[0] * c, oy + f[1] * c, c * (0.26 + 0.68 * v), 0.4 + 0.6 * v, f[3] ? 'no' : 'ink'];
-    })];
+    // 1 a code editor, 84 x 58 cells: file list, line numbers, and one line replaced by a better one
+    var act = document.querySelector('.first .acts'), top = root.getBoundingClientRect().top;
+    var foot = Math.min(H, innerHeight - top - scrollY) - 16, head = act.getBoundingClientRect().bottom - top + 22;
+    var c = small ? Math.min(bw / 84, Math.max(foot - head, 110) / 58) : Math.min(bw * 0.92 / 84, bh / 58);
+    var ox = small ? mx - c * 42 : rtl ? bx : bx + bw - c * 84, oy = small ? foot - c * 58 : my - c * 29;
+    // each line: [start, length, colour] runs; rows 5 and 6 are the removed and the added line
+    var code = [[[0, 6, 'blue'], [7, 11, 'ink'], [19, 5, 'soft']], [[3, 4, 'blue'], [8, 9, 'ink'], [18, 2, 'soft'], [21, 13, 'ok']], [[3, 5, 'blue'], [9, 14, 'ink'], [24, 3, 'soft']],
+      [[6, 4, 'blue'], [11, 8, 'ink'], [20, 6, 'soft'], [27, 9, 'ink']], [[6, 6, 'no'], [13, 12, 'no'], [26, 5, 'no']], [[6, 6, 'ok'], [13, 9, 'ok'], [23, 14, 'ok'], [38, 6, 'ok']],
+      [[6, 10, 'ink'], [17, 8, 'soft']], [[3, 2, 'soft']], [[3, 6, 'blue'], [10, 15, 'ink']], [[0, 2, 'soft']]];
+    var files = [[0, 9], [3, 11], [3, 8], [3, 12], [0, 10], [3, 7], [3, 10], [0, 8]], ed = [], back = [];
+    for (y = 0; y < 58; y++) for (x = 0; x < 84; x++) {
+      var ex = Math.min(x, 83 - x), ey = Math.min(y, 57 - y), k = null, r = (y - 13) % 4, q = Math.floor((y - 13) / 4);
+      if (ex + ey < 2) continue;
+      if (ex === 0 || ey === 0 || ex + ey === 2) k = 'ink';
+      else if (y === 8 || (x === 21 && y > 8)) k = 'soft';
+      else if (y > 2 && y < 6) k = x > 2 && x < 6 ? 'no' : x > 7 && x < 11 ? 'blue' : x > 12 && x < 16 ? 'ok' : x > 25 && x < 40 && y === 4 ? 'soft' : null;
+      else if (y > 12 && r < 2) {
+        if (x < 21) { if (files[q] && x >= 4 + files[q][0] && x < 4 + files[q][0] + files[q][1]) k = q === 2 ? 'ok' : 'soft'; }
+        else if (code[q]) {
+          if (x > 23 && x < 27) k = q === 4 ? 'no' : q === 5 ? 'ok' : 'soft';
+          else code[q].forEach(function (w) { if (x >= 31 + w[0] && x < 31 + w[0] + w[1]) k = w[2]; });
+        }
+      }
+      (k ? ed : back).push([ox + x * c, oy + y * c, c * (k ? 0.84 : 0.5), k ? 1 : 0.35, k || 'base']);
+    }
+    st = [shape(ed.concat(back))];
 
     // 2 the computer center and the systems around it
     c = small ? 5 : 7.4; pts = []; labels = []; var n = D.s.length, rx = bw * (small ? 0.36 : 0.37), ry = bh * 0.37;
@@ -105,7 +124,7 @@
   function draw(t) {
     if (!born) born = t;
     var s = stage(), a = Math.min(3, Math.floor(s)), f = s - a, intro = still ? 1 : Math.min(1, (t - born) / 1700);
-    var hover = s < 1 && !still, live = hover || (!still && s > 1 && s < 3) || intro < 1;
+    var hover = s < 1 && !still, live = hover || (!still && s > 0 && s < 2) || intro < 1;
     if (!live && s === cur) return; cur = s;
     cx.clearRect(0, 0, W, H);
     var A = st[a], B = st[a + 1], last = '', flow = still ? 0 : (t / 900) % 1;
