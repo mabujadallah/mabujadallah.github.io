@@ -5,7 +5,7 @@
   var cx = cv.getContext('2d'), html = document.documentElement, rtl = html.dir === 'rtl';
   var still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   var D = JSON.parse(root.querySelector('script[type="application/json"]').textContent);
-  var face = [], W, H, col = {}, st = [], labels = [], cur = -1, seed = 7, born = 0, visible = true, mouse = { x: -999, y: -999 }, fam;
+  var face = [], W, H, col = {}, st = [], labels = [], apps = [], cur = -1, seed = 7, born = 0, visible = true, mouse = { x: -999, y: -999 }, fam;
   function rand() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
   D.p.forEach(function (row, y) { for (var x = 0; x < D.c; x++) if (row[x] !== '.') face.push([x, y, +row[x], D.r[y][x] === '1']); });
   var N = face.length, rnd = face.map(function () { return [rand(), rand(), rand(), rand()]; });
@@ -14,7 +14,7 @@
 
   function colors() {
     var c = getComputedStyle(html), g = function (n) { return c.getPropertyValue(n).trim(); };
-    col = { base: g('--dot'), ok: g('--accept'), no: g('--reject'), ink: g('--ink'), soft: g('--ink-soft'), blue: g('--accent') };
+    col = { base: g('--dot'), ok: g('--accept'), no: g('--reject'), ink: g('--ink'), soft: g('--ink-soft'), blue: g('--accent'), paper: g('--paper') };
     fam = getComputedStyle(document.body).fontFamily;
   }
   // point: x, y, size, alpha, colour, [flow dx, flow dy, phase]
@@ -41,19 +41,32 @@
       return [ox + f[0] * c, oy + f[1] * c, c * (0.26 + 0.68 * v), 0.4 + 0.6 * v, f[3] ? 'no' : 'ink'];
     })];
 
-    // 2 phone with a QR code: 33 x 64 cells
-    c = Math.min(bh / 64, bw / 33); ox = mx - c * 16.5; oy = my - c * 32; pts = [];
-    var q = D.q, dim = [];
-    for (y = 0; y < 64; y++) for (x = 0; x < 33; x++) {
-      var ex = Math.min(x, 32 - x), ey = Math.min(y, 63 - y);
-      if (ex + ey < 3) continue;
-      var edge = ex === 0 || ey === 0 || ex + ey === 3, qr = x >= 4 && x < 29 && y >= 13 && y < 38, k = null;
-      if (edge) k = 'ink'; else if (y === 3 && x > 12 && x < 20) k = 'soft';
-      else if (qr) k = q[y - 13][x - 4] === '1' ? 'ok' : 0;
-      else if (y > 41 && y < 44 && x > 3 && x < 24) k = 'ink'; else if (y === 46 && x > 3 && x < 18) k = 'soft';
-      else if (y > 56 && y < 60 && x > 2 && x < 30 && (x - 3) % 8 < 3) k = x < 6 ? 'ok' : 'soft';
-      if (k) pts.push([ox + x * c, oy + y * c, c * 0.84, 1, k]); else if (k === null) dim.push([ox + x * c, oy + y * c, c * 0.5, 0.35, 'base']);
-    }
+    // 2 two phones, 33 x 62 cells each: a list of dated positions, and a recitation being checked
+    c = Math.min(bh / 68, bw / 73); oy = my - c * 34; pts = []; apps = [];
+    var dim = [], wave = [3, 7, 12, 6, 15, 10, 18, 9, 5, 13, 17, 8, 11, 4];
+    [0, 1].forEach(function (w) {
+      ox = mx + (w ? 3.5 : -36.5) * c; apps.push([D.a[w], ox + 16.5 * c, oy + 66 * c, 1]);
+      for (y = 0; y < 62; y++) for (x = 0; x < 33; x++) {
+        var ex = Math.min(x, 32 - x), ey = Math.min(y, 61 - y), k = null;
+        if (ex + ey < 3) continue;
+        if (ex === 0 || ey === 0 || ex + ey === 3) k = 'ink';
+        else if (y === 3 && x > 12 && x < 20) k = 'soft';
+        else if (!w) {
+          var r = (y - 9) % 15, q = Math.floor((y - 9) / 15);
+          if (y >= 9 && y < 54 && r < 12) {
+            if (x > 2 && x < 11) k = q ? 'blue' : 'ok';
+            else if (x > 12 && (r === 1 || r === 2) && x < [29, 25, 28][q]) k = 'ink';
+            else if (x > 12 && r === 5 && x < [24, 28, 22][q]) k = 'soft'; else if (x > 12 && r === 8 && x < [21, 19, 25][q]) k = 'soft';
+          }
+        } else {
+          var h = wave[(x - 3) >> 1];
+          if (x > 2 && x < 30 && x % 2 && Math.abs(y - 18) <= h / 2) k = x > 16 && x < 22 ? 'no' : 'ok';
+          else if (x > 3 && x < 29 && (y === 34 || y === 35 || y === 39 || y === 40 || y === 44 || y === 45)) k = y > 38 && y < 41 && x > 9 && x < 17 ? 'no' : y > 43 && x < 13 ? null : 'ink';
+          else if (Math.hypot(x - 16, y - 53) < 3.6) k = 'no';
+        }
+        (k ? pts : dim).push([ox + x * c, oy + y * c, c * (k ? 0.84 : 0.5), k ? 1 : 0.35, k || 'base']);
+      }
+    });
     st.push(shape(pts.concat(dim)));
 
     // 3 the computer center and the systems around it
@@ -105,15 +118,18 @@
       var c = e < 0.5 ? p[4] : q[4]; if (c !== last) { cx.fillStyle = col[c]; last = c; }
       cx.globalAlpha = al; cx.fillRect(x, y, z, z);
     }
-    var o = 1 - Math.min(1, Math.max(0, Math.abs(s - 2) - 0.12) / 0.22);
-    if (o > 0) {
-      cx.textBaseline = 'middle'; cx.textAlign = 'center'; cx.direction = rtl ? 'rtl' : 'ltr'; cx.globalAlpha = o; var sm = W < 900;
-      labels.forEach(function (L) {
-        cx.font = (L[3] ? '600 ' : '500 ') + (sm ? 12.5 : 16) + 'px ' + fam; var w = cx.measureText(L[0]).width + 12;
-        cx.fillStyle = getComputedStyle(html).getPropertyValue('--paper'); cx.fillRect(L[1] - w / 2, L[2] - 11, w, 22);
-        cx.fillStyle = L[3] ? col.ok : col.ink; cx.fillText(L[0], L[1], L[2]);
-      });
-    }
+    names(apps, s - 1); names(labels, s - 2);
+    cx.globalAlpha = 1;
+  }
+  function names(list, off) {
+    var o = 1 - Math.min(1, Math.max(0, Math.abs(off) - 0.12) / 0.22), sm = W < 900;
+    if (o <= 0) return;
+    cx.textBaseline = 'middle'; cx.textAlign = 'center'; cx.direction = rtl ? 'rtl' : 'ltr'; cx.globalAlpha = o;
+    list.forEach(function (L) {
+      cx.font = (L[3] ? '600 ' : '500 ') + (sm ? 12.5 : 16) + 'px ' + fam; var w = cx.measureText(L[0]).width + 12;
+      cx.fillStyle = col.paper; cx.fillRect(L[1] - w / 2, L[2] - 11, w, 22);
+      cx.fillStyle = L[3] ? col.ok : col.ink; cx.fillText(L[0], L[1], L[2]);
+    });
     cx.globalAlpha = 1;
   }
   function loop(t) { if (visible) draw(t); requestAnimationFrame(loop); }
