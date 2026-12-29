@@ -1,0 +1,24 @@
+/* Work with me: three offers, one finished project, one way to write. */
+.front .nav-links a[aria-current][href*="hire"]{display:flex;box-shadow:none!important;background:var(--sel);color:var(--ink)}
+.hire .top{padding:clamp(110px,17vh,190px) 0 0}
+.hire h1{font:400 clamp(2.2rem,5vw,4.6rem)/1.08 var(--body);letter-spacing:-.035em;margin:0;max-width:15em;text-wrap:balance}
+.hire h1 b{font-weight:600}
+[dir="rtl"] .hire h1{line-height:1.34;letter-spacing:0;font-size:clamp(2rem,4.4vw,4rem)}
+.hire .top p{font-size:clamp(1.05rem,1.4vw,1.3rem);line-height:1.5;color:var(--ink-soft);margin:24px 0 30px;max-width:36em}
+.hire h2{max-width:22em;text-wrap:balance}
+.svc{margin-top:36px}
+.svc article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:10px 60px;padding:34px 0;border-top:1px solid var(--line)}
+.svc h3{margin:0;font:600 clamp(1.4rem,2.4vw,2.1rem)/1.22 var(--body);letter-spacing:-.025em;text-wrap:balance}
+[dir="rtl"] .svc h3{letter-spacing:0;line-height:1.4}
+.svc p{margin:0 0 14px;font-size:1.12rem;max-width:36em}
+.hire .cap{color:var(--ink-soft);margin:14px 0 34px;max-width:44em}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.ba figure{margin:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.ba svg{display:block;width:100%;height:auto;background:var(--paper-raised);padding:22px}
+.ba figcaption{padding:20px 24px 24px;color:var(--ink-soft);border-top:1px solid var(--line);flex:1}
+.ba figcaption b{display:block;color:var(--ink);font-size:1.2rem;margin-bottom:4px}
+.ba .gr{fill:var(--ink-faint)}.ba .no{fill:var(--reject)}.ba .bl{fill:var(--accent)}.ba .ok{fill:var(--accept)}.ba .ln{fill:var(--ink-faint)}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 40px;margin-top:40px}
+.how h3{margin:0 0 6px;font:600 1.12rem/1.4 var(--body)}.how p{margin:0;color:var(--ink-soft)}
+.ask{margin:22px 0 34px;padding-inline-start:1.3em;font-size:1.15rem;line-height:1.8}.ask li::marker{color:var(--accept);font-weight:600}
+@media(max-width:899px){.hire .top{padding-top:44px}.svc article,.ba,.how{grid-template-columns:minmax(0,1fr)}.svc article{padding:26px 0}}
